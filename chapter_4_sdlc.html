@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار تفاعلي: Chapter 4 - SDLC (دورة حياة تطوير النظم)</title>
+  <title>Interactive Quiz: Chapter 4 - SDLC (Systems Development Life Cycle)</title>
   <style>
     :root {
       --bg: #FFFDF5;
@@ -227,7 +227,7 @@
 
     .opt-btn {
       width: 100%;
-      text-align: right;
+      text-align: left;
       background: #FFFDF5;
       color: var(--text);
       border: 2px solid var(--border);
@@ -361,7 +361,7 @@
       margin-top: 1.15rem;
       padding: 0.95rem 1.1rem;
       border-radius: 12px;
-      border-right: 5px solid var(--accent);
+      border-left: 5px solid var(--accent);
       background: #FFFDF5;
       font-size: 0.95rem;
       display: none;
@@ -537,7 +537,7 @@
     }
 
     .wrong-review {
-      text-align: right;
+      text-align: left;
       margin-top: 1.5rem;
       border-top: 2px dashed var(--border);
       padding-top: 1.25rem;
@@ -546,7 +546,7 @@
     .review-item {
       background: #FFFDF5;
       border: 1.5px solid var(--border);
-      border-right: 5px solid var(--wrong-border);
+      border-left: 5px solid var(--wrong-border);
       border-radius: 12px;
       padding: 0.9rem 1rem;
       margin-bottom: 0.75rem;
@@ -596,21 +596,21 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="title-group">
-          <h1>اختبار تفاعلي: Chapter 4 - SDLC (دورة حياة تطوير النظم)</h1>
-          <p>50 سؤالاً متنوعاً (MCQ • صح وخطأ • أكمل) — جاهز للمراجعة الفورية</p>
+          <h1>Interactive Quiz: Chapter 4 - SDLC (Systems Development Life Cycle)</h1>
+          <p>50 varied questions (MCQ • True/False • Complete), ready for instant review</p>
         </div>
-        <div class="score-pill" id="liveScore">النتيجة: <span>0</span> / 50</div>
+        <div class="score-pill" id="liveScore">Score: <span>0</span> / 50</div>
       </div>
 
-      <div class="progress-wrap" aria-label="نسبة التقدم في الاختبار">
+      <div class="progress-wrap" aria-label="Quiz progress">
         <div class="progress-bar" id="progressBar"></div>
       </div>
 
-      <nav class="filter-tabs" aria-label="تصفية الأسئلة حسب النوع">
-        <button class="tab-btn active" data-filter="all">الكل (50)</button>
+      <nav class="filter-tabs" aria-label="Filter questions by type">
+        <button class="tab-btn active" data-filter="all">All (50)</button>
         <button class="tab-btn" data-filter="mcq">MCQ (25)</button>
-        <button class="tab-btn" data-filter="tf">صح وخطأ (15)</button>
-        <button class="tab-btn" data-filter="fill">أكمل (10)</button>
+        <button class="tab-btn" data-filter="tf">True/False (15)</button>
+        <button class="tab-btn" data-filter="fill">Complete (10)</button>
       </nav>
     </div>
   </header>
@@ -619,8 +619,8 @@
     <!-- Quiz Card -->
     <section class="card" id="quizSection">
       <div class="q-meta">
-        <span class="badge mcq" id="qTypeBadge">اختيار من متعدد (MCQ)</span>
-        <span class="q-counter" id="qCounter">سؤال 1 من 50</span>
+        <span class="badge mcq" id="qTypeBadge">Multiple Choice (MCQ)</span>
+        <span class="q-counter" id="qCounter">Question 1 of 50</span>
       </div>
 
       <h2 class="q-text" id="qText"></h2>
@@ -632,17 +632,17 @@
       </div>
 
       <div class="nav-bar">
-        <button class="btn btn-secondary" id="prevBtn">السابق</button>
-        <button class="btn btn-highlight" id="finishBtn">إنهاء وعرض النتيجة</button>
-        <button class="btn" id="nextBtn">التالي</button>
+        <button class="btn btn-secondary" id="prevBtn">Previous</button>
+        <button class="btn btn-highlight" id="finishBtn">Finish and show result</button>
+        <button class="btn" id="nextBtn">Next</button>
       </div>
     </section>
 
     <!-- Question Jump Map -->
     <section class="card" id="mapCard">
       <div class="q-map-title">
-        <span>خريطة الأسئلة (اضغط للانتقال السريع)</span>
-        <span id="answeredCount" style="color: var(--muted); font-size: 0.84rem;">تمت الإجابة على 0 من 50</span>
+        <span>Question map (click to jump)</span>
+        <span id="answeredCount" style="color: var(--muted); font-size: 0.84rem;">Answered 0 of 50</span>
       </div>
       <div class="q-map" id="qMap"></div>
     </section>
@@ -653,13 +653,13 @@
         <div class="big" id="finalPercent">0%</div>
         <div class="small" id="finalFraction">0 / 50</div>
       </div>
-      <h2 id="resultHeading" style="margin-bottom: 0.35rem; color: var(--header);">أحسنت!</h2>
+      <h2 id="resultHeading" style="margin-bottom: 0.35rem; color: var(--header);">Well done!</h2>
       <p id="resultMessage" style="color: var(--muted); max-width: 600px; margin: 0 auto;"></p>
 
       <div class="results-actions">
-        <button class="btn btn-highlight" id="restartBtn">إعادة الاختبار</button>
-        <button class="btn btn-secondary" id="backToQuizBtn">العودة لمراجعة الأسئلة</button>
-        <button class="btn" id="printBtn">تصدير / طباعة النتيجة</button>
+        <button class="btn btn-highlight" id="restartBtn">Restart quiz</button>
+        <button class="btn btn-secondary" id="backToQuizBtn">Back to review questions</button>
+        <button class="btn" id="printBtn">Export / print result</button>
       </div>
 
       <div class="wrong-review" id="wrongReview"></div>
@@ -667,7 +667,7 @@
   </main>
 
   <footer>
-    تم إعداد هذا الاختبار التفاعلي وفق محتوى Chapter 4: The Systems Development Life Cycle (SDLC) — يعمل 100% بدون إنترنت.
+    This interactive quiz was prepared from the content of Chapter 4: The Systems Development Life Cycle (SDLC), and works 100% offline.
   </footer>
 
   <script>
@@ -676,19 +676,19 @@
       // ====== 25 MCQ Questions ======
       {
         id: 1, type: "mcq",
-        question: "ما التعريف الأدق لـ SDLC (دورة حياة تطوير النظم)؟",
+        question: "What is the most accurate definition of SDLC (Systems Development Life Cycle)?",
         options: [
-          "عملية منظمة لتطوير وتنفيذ وصيانة نظم المعلومات",
-          "برنامج جاهز لإدارة قواعد البيانات العلائقية",
-          "بروتوكول شبكي لنقل البيانات بين الأجهزة",
-          "لغة برمجة مخصصة لتصميم واجهات الويب"
+          "An organized process for developing, implementing, and maintaining information systems",
+          "A ready-made program for managing relational databases",
+          "A network protocol for transferring data between devices",
+          "A programming language built for designing web interfaces"
         ],
         answer: 0,
-        explanation: "SDLC هي عملية منظمة تشمل التطوير والتنفيذ والصيانة لنظام المعلومات من البداية وحتى التشغيل المستمر."
+        explanation: "SDLC is an organized process that covers the development, implementation, and maintenance of an information system from the start through continuous operation."
       },
       {
         id: 2, type: "mcq",
-        question: "أي ترتيب يمثل المراحل الخمس الأساسية لـ SDLC بالترتيب الصحيح؟",
+        question: "Which sequence shows the five core SDLC phases in the correct order?",
         options: [
           "Design → Investigation → Analysis → Implementation → Maintenance",
           "Investigation → Analysis → Design → Implementation → Maintenance",
@@ -696,47 +696,47 @@
           "Investigation → Design → Analysis → Maintenance → Implementation"
         ],
         answer: 1,
-        explanation: "الترتيب الأساسي هو: الفحص والتحقيق (Investigation)، التحليل (Analysis)، التصميم (Design)، التنفيذ (Implementation)، الصيانة (Maintenance)."
+        explanation: "The core order is: Investigation, Analysis, Design, Implementation, Maintenance."
       },
       {
         id: 3, type: "mcq",
-        question: "ما الذي يميز طبيعة عمل مراحل SDLC في الواقع العملي؟",
+        question: "What characterizes how SDLC phases behave in real practice?",
         options: [
-          "عملية خطية لا تسمح بالرجوع للخلف مطلقاً",
-          "عملية تكرارية ومترابطة (Iterative & Interdependent) قد تتداخل فيها المراحل",
-          "عملية عشوائية بدون توثيق أو خطوات",
-          "عملية تقتصر على مرحلة التصميم فقط"
+          "A strictly linear process that never allows going back",
+          "An iterative and interdependent process in which phases may overlap",
+          "A random process with no documentation or steps",
+          "A process limited to the design phase only"
         ],
         answer: 1,
-        explanation: "يؤكد الفصل أن SDLC عملية تكرارية ومترابطة حيث قد تتداخل المراحل أو تتكرر عند الحاجة."
+        explanation: "The chapter stresses that SDLC is an iterative and interdependent process where phases may overlap or repeat when needed."
       },
       {
         id: 4, type: "mcq",
-        question: "ماذا يُقصد بمفهوم Systems Thinking (التفكير المنظومي)؟",
+        question: "What is meant by Systems Thinking?",
         options: [
-          "فهم كيفية عمل أجزاء النظام المختلفة معاً وتأثير كل منها على الآخر",
-          "شراء أسرع أجهزة كمبيوتر متاحة في السوق",
-          "كتابة الكود البرمجي بأقصر عدد من السطور",
-          "استبدال الموظفين بالأنظمة الآلية بالكامل"
+          "Understanding how the different parts of a system work together and how each one affects the others",
+          "Buying the fastest computers available on the market",
+          "Writing code in the fewest possible lines",
+          "Replacing employees entirely with automated systems"
         ],
         answer: 0,
-        explanation: "التفكير المنظومي يعني إدراك الترابط بين مكونات النظام وكيف يؤثر كل جزء في الأجزاء الأخرى لتحقيق الهدف العام."
+        explanation: "Systems thinking means recognizing the interconnection among a system's components and how each part affects the others in reaching the overall goal."
       },
       {
         id: 5, type: "mcq",
-        question: "أي نوع من دراسات الجدوى يجيب عن السؤال: «هل التكنولوجيا والأجهزة والبرامج المطلوبة متاحة وقابلة للاستخدام؟»",
+        question: "Which type of feasibility study answers the question: Are the required technology, hardware, and software available and usable?",
         options: [
-          "Technical Feasibility (الجدوى التقنية)",
-          "Operational Feasibility (الجدوى التشغيلية)",
-          "Financial Feasibility (الجدوى المالية)",
-          "Legal and Ethical Feasibility (الجدوى القانونية والأخلاقية)"
+          "Technical Feasibility",
+          "Operational Feasibility",
+          "Financial Feasibility",
+          "Legal and Ethical Feasibility"
         ],
         answer: 0,
-        explanation: "الجدوى التقنية تتحقق من توفر وإمكانية استخدام التكنولوجيا اللازمة لتنفيذ النظام."
+        explanation: "Technical feasibility verifies that the technology needed to build the system is available and usable."
       },
       {
         id: 6, type: "mcq",
-        question: "أي دراسة جدوى تركز على مدى ملاءمة النظام لطريقة عمل المؤسسة وقدرة الموظفين على استخدامه؟",
+        question: "Which feasibility study focuses on how well the system fits the organization's way of working and whether employees can use it?",
         options: [
           "Financial Feasibility",
           "Operational Feasibility",
@@ -744,11 +744,11 @@
           "Legal Feasibility"
         ],
         answer: 1,
-        explanation: "الجدوى التشغيلية تقيس مدى نجاح عمل النظام داخل بيئة المؤسسة وتقبل الموظفين له."
+        explanation: "Operational feasibility measures how well the system works inside the organization's environment and whether employees accept it."
       },
       {
         id: 7, type: "mcq",
-        question: "عندما تقرر شركة شراء برنامج جاهز بدلاً من برمجته من الصفر، يُسمى هذا الحل:",
+        question: "When a company decides to buy ready-made software instead of building it from scratch, this solution is called:",
         options: [
           "Custom Development",
           "Off-the-Shelf Software",
@@ -756,23 +756,23 @@
           "Prototyping"
         ],
         answer: 1,
-        explanation: "Off-the-Shelf Software يعني شراء برامج جاهزة بدلاً من التطوير المخصص (Custom Development)."
+        explanation: "Off-the-shelf software means buying ready-made software instead of custom development."
       },
       {
         id: 8, type: "mcq",
-        question: "أي من البدائل التالية يعني دمج أكثر من حل تقني معاً (مثل برنامج جاهز مع تطوير مخصص أو سحابي)؟",
+        question: "Which of the following alternatives means combining more than one technical solution, such as off-the-shelf software with custom or cloud development?",
         options: [
-          "Hybrid Solutions (الحلول الهجينة)",
+          "Hybrid Solutions",
           "Cloud Solutions",
           "Custom Development",
           "Big Bang Deployment"
         ],
         answer: 0,
-        explanation: "الحلول الهجينة (Hybrid Solutions) تجمع بين أكثر من نوع من الحلول لتحقيق أفضل ملاءمة."
+        explanation: "Hybrid solutions combine more than one type of solution to achieve the best fit."
       },
       {
         id: 9, type: "mcq",
-        question: "أي من العوامل التالية يُعد من معايير تقييم بدائل الحلول في Chapter 4؟",
+        question: "Which of the following is one of the criteria for evaluating solution alternatives in Chapter 4?",
         options: [
           "Performance, Cost, Scalability, Risk",
           "Color, Font, Logo, Slogan",
@@ -780,47 +780,47 @@
           "IPv4, IPv6, MAC, ARP"
         ],
         answer: 0,
-        explanation: "عوامل تقييم البدائل تشمل الأداء (Performance)، التكلفة (Cost)، قابلية التوسع (Scalability)، والمخاطر (Risk)."
+        explanation: "The evaluation criteria include performance, cost, scalability, and risk."
       },
       {
         id: 10, type: "mcq",
-        question: "في تطبيق بنكي: «السماح للمستخدم بتحويل الأموال» يُعد مثالاً على:",
+        question: "In a banking app, letting the user transfer money is an example of:",
         options: [
-          "Functional Requirement (متطلب وظيفي)",
-          "Non-Functional Requirement (متطلب غير وظيفي)",
+          "Functional Requirement",
+          "Non-Functional Requirement",
           "Physical Design",
           "Data Migration"
         ],
         answer: 0,
-        explanation: "المتطلب الوظيفي يصف ما يجب أن يفعله النظام، مثل تنفيذ تحويل الأموال في تطبيق البنك."
+        explanation: "A functional requirement describes what the system must do, such as carrying out a money transfer in a banking app."
       },
       {
         id: 11, type: "mcq",
-        question: "في نفس التطبيق البنكي: «أن يكون النظام سريعاً وآمناً وسهل الاستخدام» يُعد مثالاً على:",
+        question: "In the same banking app, the system being fast, secure, and easy to use is an example of:",
         options: [
-          "Non-Functional Requirements (متطلبات غير وظيفية)",
-          "Functional Requirements (متطلبات وظيفية)",
+          "Non-Functional Requirements",
+          "Functional Requirements",
           "Use Cases",
           "KPIs"
         ],
         answer: 0,
-        explanation: "المتطلبات غير الوظيفية تصف جودة أداء النظام مثل السرعة والأمان وسهولة الاستخدام."
+        explanation: "Non-functional requirements describe the quality of the system's performance, such as speed, security, and ease of use."
       },
       {
         id: 12, type: "mcq",
-        question: "أي أسلوب من أساليب جمع المتطلبات يعتمد على استبيانات مكتوبة لجمع معلومات من عدد كبير من المستخدمين؟",
+        question: "Which requirements-gathering technique relies on written questionnaires to collect information from a large number of users?",
         options: [
           "Interviews",
-          "Surveys (الاستبيانات)",
+          "Surveys",
           "Process Mapping",
           "Unit Testing"
         ],
         answer: 1,
-        explanation: "Surveys تعتمد على توزيع استبيانات لجمع المتطلبات من المستخدمين."
+        explanation: "Surveys rely on distributing questionnaires to gather requirements from users."
       },
       {
         id: 13, type: "mcq",
-        question: "في طريقة MoSCoW لتحديد أولويات المتطلبات، أي فئة تعني «متطلبات أساسية لا بد من وجودها»؟",
+        question: "In the MoSCoW method for prioritizing requirements, which category means essential requirements that must be present?",
         options: [
           "Must Have",
           "Should Have",
@@ -828,23 +828,23 @@
           "Won't Have"
         ],
         answer: 0,
-        explanation: "Must Have تمثل المتطلبات الأساسية الإلزامية لنجاح النظام."
+        explanation: "Must Have represents the mandatory core requirements for the system's success."
       },
       {
         id: 14, type: "mcq",
-        question: "ما الفرق الأساسي بين Logical Design و Physical Design؟",
+        question: "What is the core difference between Logical Design and Physical Design?",
         options: [
-          "الأول يصف ماذا يجب أن يفعل النظام، والثاني يصف كيف سيُنفّذ بالأجهزة والبرامج",
-          "الأول خاص بالتسويق، والثاني خاص بالموارد البشرية",
-          "الأول يختبر الأمان، والثاني يختبر السرعة",
-          "لا يوجد فرق بينهما في التصميم"
+          "The first describes what the system should do, and the second describes how it will be implemented with hardware and software",
+          "The first belongs to marketing, and the second belongs to human resources",
+          "The first tests security, and the second tests speed",
+          "There is no difference between them in design"
         ],
         answer: 0,
-        explanation: "Logical Design يحدد الوظائف وما يفعله النظام، بينما Physical Design يحدد طريقة التنفيذ الفعلي بالأجهزة والبرمجيات."
+        explanation: "Logical design defines the functions and what the system does, while physical design defines how it is actually built with hardware and software."
       },
       {
         id: 15, type: "mcq",
-        question: "ما المصطلح الذي يعبر عن التجربة الكلية للمستخدم ومدى سهولة وراحة استخدام النظام؟",
+        question: "Which term describes the overall user experience and how easy and comfortable the system is to use?",
         options: [
           "UX (User Experience)",
           "UI (User Interface)",
@@ -852,11 +852,11 @@
           "TCO"
         ],
         answer: 0,
-        explanation: "UX هي تجربة المستخدم الشاملة، بينما UI هي الواجهة التي يتفاعل من خلالها المستخدم مع النظام."
+        explanation: "UX is the overall user experience, while UI is the interface through which the user interacts with the system."
       },
       {
         id: 16, type: "mcq",
-        question: "أي منهج تطوير يعتمد على تقسيم المشروع لأجزاء صغيرة مع تقييم وملاحظات مستمرة من العملاء؟",
+        question: "Which development approach relies on breaking the project into small parts with continuous evaluation and customer feedback?",
         options: [
           "Waterfall",
           "Agile",
@@ -864,47 +864,47 @@
           "Traditional Fixed SDLC"
         ],
         answer: 1,
-        explanation: "منهج Agile يطور النظام في دورات صغيرة متكررة ويعتمد على التغذية الراجعة المستمرة والمرونة العالية."
+        explanation: "Agile builds the system in short repeated cycles and relies on continuous feedback and high flexibility."
       },
       {
         id: 17, type: "mcq",
-        question: "ما الغرض الرئيسي من استخدام أسلوب Prototyping (النماذج المبدئية)؟",
+        question: "What is the main purpose of using Prototyping?",
         options: [
-          "إنشاء نموذج أولي لتوضيح المتطلبات والحصول على رأي المستخدم مبكراً",
-          "حذف مرحلة التحليل بالكامل",
-          "تثبيت النظام على أجهزة العملاء النهائية مباشرة",
-          "مراقبة أداء الخادم بعد الإطلاق"
+          "Creating a preliminary model to clarify requirements and get user feedback early",
+          "Eliminating the analysis phase entirely",
+          "Installing the system directly on end users' devices",
+          "Monitoring server performance after launch"
         ],
         answer: 0,
-        explanation: "Prototyping يساعد في توضيح المتطلبات وتقليل سوء الفهم من خلال نموذج مبدئي يراجعه المستخدم."
+        explanation: "Prototyping helps clarify requirements and reduce misunderstanding through a preliminary model that the user reviews."
       },
       {
         id: 18, type: "mcq",
-        question: "أي نوع من الاختبارات يركز على اختبار تفاعل الأجزاء المختلفة بعد ربطها معاً؟",
+        question: "Which type of testing focuses on testing how the different parts interact after they are connected together?",
         options: [
           "Unit Testing",
-          "Integration Testing (اختبار التكامل)",
+          "Integration Testing",
           "Security Testing",
           "Performance Testing"
         ],
         answer: 1,
-        explanation: "Integration Testing يتحقق من أن المكونات المختلفة تعمل معاً بشكل سليم بعد ربطها."
+        explanation: "Integration testing verifies that the different components work together properly once they are connected."
       },
       {
         id: 19, type: "mcq",
-        question: "أي استراتيجية نشر (Deployment) تعتمد على تجربة النظام مع مجموعة صغيرة أولاً قبل تعميمه؟",
+        question: "Which deployment strategy relies on trying the system with a small group first before rolling it out widely?",
         options: [
-          "Pilot Launch (الإطلاق التجريبي)",
+          "Pilot Launch",
           "Big Bang",
           "Phased Rollout",
           "Data Migration"
         ],
         answer: 0,
-        explanation: "Pilot Launch يطلق النظام لمجموعة محدودة من المستخدمين لاختباره في بيئة فعلية قبل التعميم."
+        explanation: "Pilot launch releases the system to a limited group of users to test it in a real environment before a wider rollout."
       },
       {
         id: 20, type: "mcq",
-        question: "أي استراتيجية نشر تعني تشغيل النظام تدريجياً على مراحل؟",
+        question: "Which deployment strategy means running the system gradually in stages?",
         options: [
           "Phased Rollout",
           "Big Bang",
@@ -912,23 +912,23 @@
           "Unit Testing"
         ],
         answer: 0,
-        explanation: "Phased Rollout ينقل المؤسسة للنظام الجديد على مراحل تدريجية لتقليل المخاطر."
+        explanation: "Phased rollout moves the organization to the new system in gradual stages to reduce risk."
       },
       {
         id: 21, type: "mcq",
-        question: "ما المقصود بـ Strategic Alignment كأحد الاعتبارات الحرجة في تطوير النظم؟",
+        question: "What is meant by Strategic Alignment as a critical consideration in systems development?",
         options: [
-          "أن يدعم النظام الأهداف الاستراتيجية للمؤسسة",
-          "أن يستخدم النظام أرخص لغة برمجة",
-          "أن يعمل النظام بدون إنترنت دائماً",
-          "أن يتولى المورد الخارجي إدارة الموظفين"
+          "The system supports the organization's strategic goals",
+          "The system uses the cheapest programming language",
+          "The system always works without internet",
+          "The external vendor takes over managing the employees"
         ],
         answer: 0,
-        explanation: "المواءمة الاستراتيجية (Strategic Alignment) تعني أن يكون النظام متوافقاً مع رؤية وأهداف المؤسسة."
+        explanation: "Strategic alignment means the system is consistent with the organization's vision and goals."
       },
       {
         id: 22, type: "mcq",
-        question: "أي نموذج تطوير يُعد الأنسب لمشروع حكومي ذي متطلبات ثابتة وجدول زمني وتوثيق صارمين؟",
+        question: "Which development model is most suitable for a government project with fixed requirements and strict schedule and documentation?",
         options: [
           "Waterfall Model",
           "Agile Model",
@@ -936,207 +936,207 @@
           "End-User Development"
         ],
         answer: 0,
-        explanation: "Waterfall مناسب للمشاريع ذات المتطلبات الواضحة والثابتة والتي تتطلب توثيقاً دقيقاً وتسلسلاً واضحاً."
+        explanation: "Waterfall suits projects with clear, stable requirements that demand precise documentation and a clear sequence."
       },
       {
         id: 23, type: "mcq",
-        question: "ما أبرز سبب يجعل نموذج Spiral أعلى تكلفة من Waterfall؟",
+        question: "What is the main reason the Spiral model costs more than Waterfall?",
         options: [
-          "تحليل المخاطر المتكرر وتكرار دورات التطوير والتقييم",
-          "عدم وجود أي مرحلة تخطيط",
-          "الاعتماد على برامج مجانية غير موثوقة",
-          "إلغاء مرحلة الاختبار نهائياً"
+          "Repeated risk analysis and repeated development and evaluation cycles",
+          "There is no planning phase at all",
+          "It relies on unreliable free software",
+          "It cancels the testing phase entirely"
         ],
         answer: 0,
-        explanation: "Spiral يكرر دورات التطوير والتقييم مع تحليل مخاطر متعمق في كل دورة، مما يزيد التكلفة والوقت."
+        explanation: "Spiral repeats development and evaluation cycles with in-depth risk analysis in each cycle, which increases cost and time."
       },
       {
         id: 24, type: "mcq",
-        question: "كيف يختلف إشراك أصحاب المصلحة (Stakeholders) في Agile مقارنة بـ Waterfall؟",
+        question: "How does stakeholder involvement in Agile differ from Waterfall?",
         options: [
-          "في Agile يكون الإشراك مستمراً، بينما في Waterfall يتركز في المتطلبات والمراجعة",
-          "في Waterfall يكون يومياً ومستمراً، وفي Agile في النهاية فقط",
-          "لا يوجد إشراك لأصحاب المصلحة في Agile",
-          "كلاهما يمنع إشراك المستخدمين قبل التشغيل"
+          "In Agile, involvement is continuous, while in Waterfall it is concentrated in requirements and review",
+          "In Waterfall it is daily and continuous, and in Agile only at the end",
+          "There is no stakeholder involvement in Agile",
+          "Both prevent user involvement before operation"
         ],
         answer: 0,
-        explanation: "يتطلب Agile مشاركة مستمرة للعملاء وأصحاب المصلحة طوال المشروع لتقديم الملاحظات."
+        explanation: "Agile requires continuous participation from customers and stakeholders throughout the project so they can give feedback."
       },
       {
         id: 25, type: "mcq",
-        question: "في دراسة حالة نظام إدارة المستشفى (Hospital Management System)، أي وصف يمثل HLD؟",
+        question: "In the Hospital Management System case study, which description represents HLD?",
         options: [
-          "التصميم العام للنظام ومكوناته الرئيسية (Overall System Architecture)",
-          "التفاصيل الدقيقة لكل مكون على حدة",
-          "نقل بيانات المرضى من النظام القديم",
-          "تدريب الممرضين على الشاشات"
+          "The overall design of the system and its main components (overall system architecture)",
+          "The fine details of each component separately",
+          "Moving patient data from the old system",
+          "Training nurses on the screens"
         ],
         answer: 0,
-        explanation: "HLD (High-Level Design) يوضح المعمارية العامة للنظام، أما LLD فيتناول التفاصيل الدقيقة لكل جزء."
+        explanation: "HLD (High-Level Design) shows the system's overall architecture, while LLD covers the fine details of each part."
       },
 
       // ====== 15 True / False Questions ======
       {
         id: 26, type: "tf",
-        question: "مراحل SDLC يجب أن تحدث مرة واحدة فقط وبترتيب صارم دون أي تداخل أو تكرار.",
+        question: "SDLC phases must happen only once and in a strict order, with no overlap or repetition.",
         answer: false,
-        explanation: "خطأ: SDLC عملية تكرارية ومترابطة، وقد تتداخل المراحل أو يتم الرجوع لمرحلة سابقة."
+        explanation: "False: SDLC is an iterative and interdependent process, and phases may overlap or return to an earlier phase."
       },
       {
         id: 27, type: "tf",
-        question: "الجدوى المالية (Financial Feasibility) تسأل ما إذا كانت الفوائد المتوقعة تستحق التكاليف المصروفة.",
+        question: "Financial Feasibility asks whether the expected benefits are worth the costs incurred.",
         answer: true,
-        explanation: "صح: تقيس الجدوى المالية العائد والمنافع مقارنة بتكلفة التطوير والتشغيل."
+        explanation: "True: financial feasibility measures the return and benefits against the cost of development and operation."
       },
       {
         id: 28, type: "tf",
-        question: "المتطلبات غير الوظيفية (Non-Functional Requirements) تصف المهام والوظائف التي يجب أن ينفذها النظام.",
+        question: "Non-Functional Requirements describe the tasks and functions the system must carry out.",
         answer: false,
-        explanation: "خطأ: المتطلبات الوظيفية (Functional) هي التي تصف ماذا يفعل النظام، أما غير الوظيفية فتصف جودة الأداء مثل السرعة والأمان."
+        explanation: "False: functional requirements describe what the system does, while non-functional requirements describe the quality of performance, such as speed and security."
       },
       {
         id: 29, type: "tf",
-        question: "في تصنيف MoSCoW، فئة Won't Have تعني متطلبات لن يتم تضمينها في الوقت الحالي.",
+        question: "In the MoSCoW classification, the Won't Have category means requirements that will not be included at this time.",
         answer: true,
-        explanation: "صح: Won't Have تشير إلى العناصر المؤجلة وغير المشمولة في الإصدار الحالي."
+        explanation: "True: Won't Have refers to items that are deferred and not included in the current release."
       },
       {
         id: 30, type: "tf",
-        question: "التصميم المنطقي (Logical Design) يصف كيف سيتم تنفيذ النظام فعلياً باستخدام الأجهزة والبرامج.",
+        question: "Logical Design describes how the system will actually be implemented using hardware and software.",
         answer: false,
-        explanation: "خطأ: هذا وصف التصميم المادي (Physical Design)، أما التصميم المنطقي فيصف ماذا يجب أن يفعل النظام."
+        explanation: "False: that describes Physical Design. Logical design describes what the system should do."
       },
       {
         id: 31, type: "tf",
-        question: "من عيوب أسلوب Prototyping أن المستخدمين قد يظنون أن النموذج المبدئي هو النظام النهائي.",
+        question: "One drawback of Prototyping is that users may think the preliminary model is the final system.",
         answer: true,
-        explanation: "صح: قد يحدث سوء فهم بأن النموذج الأولي جاهز للاستخدام النهائي."
+        explanation: "True: users may misunderstand the prototype as ready for final use."
       },
       {
         id: 32, type: "tf",
-        question: "تطوير المستخدم النهائي (End-User Development) يقلل دائماً من مخاطر الأمان وضعف التوثيق.",
+        question: "End-User Development always reduces security risks and weak documentation.",
         answer: false,
-        explanation: "خطأ: على العكس، من أبرز مخاطره مشاكل الأمان وضعف التوثيق وغياب التوحيد القياسي."
+        explanation: "False: on the contrary, its main risks include security problems, weak documentation, and a lack of standardization."
       },
       {
         id: 33, type: "tf",
-        question: "اختبار قبول المستخدم (UAT) ينفذه المستخدمون للتأكد من أن النظام يلبي احتياجاتهم الفعلية.",
+        question: "User Acceptance Testing (UAT) is carried out by users to confirm that the system meets their actual needs.",
         answer: true,
-        explanation: "صح: UAT هو التحقق النهائي من طرف المستخدمين قبل التشغيل الفعلي."
+        explanation: "True: UAT is the final verification by users before actual operation."
       },
       {
         id: 34, type: "tf",
-        question: "استراتيجية النشر Big Bang تعني استبدال النظام القديم بالجديد تدريجياً على عدة مراحل.",
+        question: "The Big Bang deployment strategy means replacing the old system with the new one gradually over several stages.",
         answer: false,
-        explanation: "خطأ: Big Bang تعني استبدال النظام القديم بالجديد دفعة واحدة، بينما التدريجي هو Phased Rollout."
+        explanation: "False: Big Bang means replacing the old system with the new one all at once, while the gradual approach is Phased Rollout."
       },
       {
         id: 35, type: "tf",
-        question: "إجمالي تكلفة الملكية (TCO) يشمل سعر الشراء بالإضافة إلى تكاليف التشغيل والصيانة والتحديثات.",
+        question: "Total Cost of Ownership (TCO) includes the purchase price plus operating, maintenance, and upgrade costs.",
         answer: true,
-        explanation: "صح: TCO لا يقتصر على تكلفة الشراء فقط بل يشمل كل التكاليف طوال عمر النظام."
+        explanation: "True: TCO is not limited to the purchase cost but covers all costs across the system's life."
       },
       {
         id: 36, type: "tf",
-        question: "نموذج Waterfall هو الخيار الأفضل للمشاريع التي تتغير متطلباتها باستمرار وبسرعة.",
+        question: "The Waterfall model is the best choice for projects whose requirements change constantly and rapidly.",
         answer: false,
-        explanation: "خطأ: Agile هو الأنسب للمتطلبات المتغيرة، بينما Waterfall يناسب المتطلبات الثابتة."
+        explanation: "False: Agile is the best fit for changing requirements, while Waterfall suits stable requirements."
       },
       {
         id: 37, type: "tf",
-        question: "يتطلب نموذج Agile تواصلاً جيداً ومشاركة مستمرة من العملاء وأصحاب المصلحة.",
+        question: "The Agile model requires good communication and continuous participation from customers and stakeholders.",
         answer: true,
-        explanation: "صح: المشاركة المستمرة والتغذية الراجعة عنصر أساسي في نجاح Agile."
+        explanation: "True: continuous participation and feedback are essential to the success of Agile."
       },
       {
         id: 38, type: "tf",
-        question: "يركز نموذج Spiral بقوة على تحليل المخاطر في كل دورة من دورات التطوير.",
+        question: "The Spiral model focuses strongly on risk analysis in every development cycle.",
         answer: true,
-        explanation: "صح: تحليل المخاطر هو المحرك الأساسي لنموذج Spiral."
+        explanation: "True: risk analysis is the core driver of the Spiral model."
       },
       {
         id: 39, type: "tf",
-        question: "التصميم عالي المستوى (HLD) يصف التفاصيل البرمجية الدقيقة لكل مكون منفرد في النظام.",
+        question: "High-Level Design (HLD) describes the fine software details of each individual component in the system.",
         answer: false,
-        explanation: "خطأ: التفاصيل الدقيقة لكل مكون تخص التصميم منخفض المستوى (LLD)، أما HLD فيوضح المعمارية العامة."
+        explanation: "False: the fine details of each component belong to Low-Level Design (LLD), while HLD shows the overall architecture."
       },
       {
         id: 40, type: "tf",
-        question: "تُستخدم مؤشرات الأداء الرئيسية (KPIs) لقياس مدى نجاح النظام في تحقيق أهدافه.",
+        question: "Key Performance Indicators (KPIs) are used to measure how well the system achieves its goals.",
         answer: true,
-        explanation: "صح: KPIs مقاييس لتقييم أداء النظام ونجاحه بعد التنفيذ."
+        explanation: "True: KPIs are measures for evaluating the system's performance and success after implementation."
       },
 
       // ====== 10 Complete (Fill-in-the-blank) Questions ======
       {
         id: 41, type: "fill",
-        question: "المرحلة الأولى في SDLC التي نحدد فيها المشكلة وندرس احتياجات المؤسسة هي _____.",
+        question: "The first phase of SDLC, in which we define the problem and study the organization's needs, is _____.",
         answer: "Investigation",
         choices: ["Investigation", "Maintenance", "Deployment", "Unit Testing"],
-        explanation: "مرحلة Investigation هي نقطة البداية لتحديد المشكلة وفهم احتياجات المؤسسة."
+        explanation: "The Investigation phase is the starting point for defining the problem and understanding the organization's needs."
       },
       {
         id: 42, type: "fill",
-        question: "دراسة الجدوى التي تتحقق من التزام النظام بالقوانين وحقوق المستخدمين والخصوصية تُسمى _____ Feasibility.",
+        question: "The feasibility study that verifies the system's compliance with laws, user rights, and privacy is called _____ Feasibility.",
         answer: "Legal and Ethical",
         choices: ["Legal and Ethical", "Financial", "Technical", "Operational"],
-        explanation: "الجدوى القانونية والأخلاقية (Legal and Ethical Feasibility) تضمن الامتثال للقوانين والخصوصية."
+        explanation: "Legal and Ethical Feasibility ensures compliance with laws and privacy."
       },
       {
         id: 43, type: "fill",
-        question: "الواجهات التي تسمح للأنظمة البرمجية المختلفة بالتواصل وتبادل البيانات مع بعضها تُسمى _____.",
+        question: "The interfaces that allow different software systems to communicate and exchange data with each other are called _____.",
         answer: "APIs",
         choices: ["APIs", "KPIs", "UAT", "TCO"],
-        explanation: "APIs (واجهات برمجة التطبيقات) تتيح تكامل الأنظمة البرمجية المختلفة وتواصلها."
+        explanation: "APIs (Application Programming Interfaces) let different software systems integrate and communicate."
       },
       {
         id: 44, type: "fill",
-        question: "نوع الاختبار الذي يركز على فحص كل جزء أو مكون برمجي على حدة يُسمى _____.",
+        question: "The type of testing that focuses on examining each individual software part or component is called _____.",
         answer: "Unit Testing",
         choices: ["Unit Testing", "System Testing", "Integration Testing", "Security Testing"],
-        explanation: "Unit Testing هو اختبار الوحدات والمكونات الفردية بشكل منفصل."
+        explanation: "Unit Testing is the testing of individual units and components separately."
       },
       {
         id: 45, type: "fill",
-        question: "اللحظة التي يصبح فيها النظام الجديد متاحاً ويعمل فعلياً داخل المؤسسة تُسمى _____.",
+        question: "The moment when the new system becomes available and actually operates within the organization is called _____.",
         answer: "Go-Live",
         choices: ["Go-Live", "Process Mapping", "Prototyping", "Analysis"],
-        explanation: "Go-Live هي نقطة التشغيل الفعلي للنظام."
+        explanation: "Go-Live is the point at which the system goes into actual operation."
       },
       {
         id: 46, type: "fill",
-        question: "عملية نقل البيانات من النظام القديم إلى النظام الجديد تُعرف باسم _____.",
+        question: "The process of moving data from the old system to the new system is known as _____.",
         answer: "Data Migration",
         choices: ["Data Migration", "Change Management", "Risk Analysis", "Vendor Management"],
-        explanation: "Data Migration هي ترحيل البيانات من النظام السابق للنظام الجديد."
+        explanation: "Data Migration is moving data from the previous system to the new one."
       },
       {
         id: 47, type: "fill",
-        question: "النموذج الأنسب للمشاريع الكبيرة والمعقدة وعالية المخاطر هو نموذج _____.",
+        question: "The model most suitable for large, complex, high-risk projects is the _____ model.",
         answer: "Spiral",
         choices: ["Spiral", "Waterfall", "Big Bang", "Phased Rollout"],
-        explanation: "Spiral Model يجمع بين التكرار وتحليل المخاطر المتعمق في كل دورة."
+        explanation: "The Spiral Model combines iteration with in-depth risk analysis in each cycle."
       },
       {
         id: 48, type: "fill",
-        question: "النموذج الذي يتبع تسلسلاً ثابتاً من المراحل بحيث تكتمل كل مرحلة قبل بدء التالية هو نموذج _____.",
+        question: "The model that follows a fixed sequence of phases, so that each phase is completed before the next one begins, is the _____ model.",
         answer: "Waterfall",
         choices: ["Waterfall", "Agile", "Spiral", "Hybrid"],
-        explanation: "Waterfall Model نموذج تتابعي خطي (Sequential)."
+        explanation: "The Waterfall Model is a sequential, linear model."
       },
       {
         id: 49, type: "fill",
-        question: "في دراسة حالة نظام المستشفى، يُطلق على التصميم العام ومعمارية النظام اسم _____.",
+        question: "In the hospital system case study, the overall design and architecture of the system is called _____.",
         answer: "HLD",
         choices: ["HLD", "LLD", "UAT", "UI"],
-        explanation: "HLD تعني High-Level Design أي التصميم العام للنظام ومكوناته الرئيسية."
+        explanation: "HLD stands for High-Level Design, the overall design of the system and its main components."
       },
       {
         id: 50, type: "fill",
-        question: "في دراسة حالة نظام المستشفى، يُطلق على التصميم التفصيلي لكل مكون منفرد اسم _____.",
+        question: "In the hospital system case study, the detailed design of each individual component is called _____.",
         answer: "LLD",
         choices: ["LLD", "HLD", "KPI", "API"],
-        explanation: "LLD تعني Low-Level Design أي التصميم التفصيلي الدقيق لكل جزء من أجزاء النظام."
+        explanation: "LLD stands for Low-Level Design, the precise detailed design of each part of the system."
       }
     ];
 
@@ -1175,10 +1175,10 @@
     function updateHeaderStats() {
       const answeredKeys = Object.keys(userAnswers);
       const correctCount = answeredKeys.filter(id => userAnswers[id].isCorrect).length;
-      liveScore.innerHTML = `النتيجة: <span>${correctCount}</span> / ${QUESTIONS.length}`;
+      liveScore.innerHTML = `Score: <span>${correctCount}</span> / ${QUESTIONS.length}`;
       const pct = Math.round((answeredKeys.length / QUESTIONS.length) * 100);
       progressBar.style.width = `${pct}%`;
-      answeredCount.textContent = `تمت الإجابة على ${answeredKeys.length} من ${QUESTIONS.length}`;
+      answeredCount.textContent = `Answered ${answeredKeys.length} of ${QUESTIONS.length}`;
     }
 
     function renderMap() {
@@ -1187,7 +1187,7 @@
         const dot = document.createElement("button");
         dot.className = "map-dot";
         dot.textContent = q.id;
-        dot.title = `انتقل إلى السؤال ${q.id}`;
+        dot.title = `Go to question ${q.id}`;
         if (idx === currentIndex) dot.classList.add("current");
         if (userAnswers[q.id]) {
           dot.classList.add(userAnswers[q.id].isCorrect ? "answered-correct" : "answered-wrong");
@@ -1206,8 +1206,8 @@
     function showFeedback(isCorrect, correctLabel, explanation) {
       feedbackBox.className = "feedback-box show " + (isCorrect ? "is-correct" : "is-wrong");
       feedbackTitle.textContent = isCorrect
-        ? "إجابة صحيحة! أحسنت."
-        : `إجابة غير صحيحة — الإجابة الصحيحة: ${correctLabel}`;
+        ? "Correct answer. Well done."
+        : `Incorrect. Correct answer: ${correctLabel}`;
       feedbackDesc.textContent = explanation;
     }
 
@@ -1218,16 +1218,16 @@
       // Badge & Counter
       if (q.type === "mcq") {
         qTypeBadge.className = "badge mcq";
-        qTypeBadge.textContent = "اختيار من متعدد (MCQ)";
+        qTypeBadge.textContent = "Multiple Choice (MCQ)";
       } else if (q.type === "tf") {
         qTypeBadge.className = "badge tf";
-        qTypeBadge.textContent = "صح وخطأ (True / False)";
+        qTypeBadge.textContent = "True / False";
       } else {
         qTypeBadge.className = "badge fill";
-        qTypeBadge.textContent = "أكمل الفراغ (Complete)";
+        qTypeBadge.textContent = "Complete the blank";
       }
 
-      qCounter.textContent = `سؤال ${currentIndex + 1} من ${filteredQuestions.length} (رقم #${q.id})`;
+      qCounter.textContent = `Question ${currentIndex + 1} of ${filteredQuestions.length} (#${q.id})`;
 
       // Question text
       const existing = userAnswers[q.id];
@@ -1245,7 +1245,7 @@
       if (q.type === "mcq") {
         const list = document.createElement("div");
         list.className = "options-list";
-        const keys = ["أ", "ب", "ج", "د"];
+        const keys = ["A", "B", "C", "D"];
 
         q.options.forEach((optText, i) => {
           const btn = document.createElement("button");
@@ -1277,8 +1277,8 @@
         const list = document.createElement("div");
         list.className = "options-list tf-grid";
         const choices = [
-          { label: "صح (True)", value: true, key: "✓" },
-          { label: "خطأ (False)", value: false, key: "✗" }
+          { label: "True", value: true, key: "✓" },
+          { label: "False", value: false, key: "✗" }
         ];
 
         choices.forEach(c => {
@@ -1305,7 +1305,7 @@
         answerArea.appendChild(list);
 
         if (existing) {
-          showFeedback(existing.isCorrect, q.answer ? "صح (True)" : "خطأ (False)", q.explanation);
+          showFeedback(existing.isCorrect, q.answer ? "True" : "False", q.explanation);
         }
       } else if (q.type === "fill") {
         const wrap = document.createElement("div");
@@ -1317,13 +1317,13 @@
         const input = document.createElement("input");
         input.type = "text";
         input.className = "fill-input";
-        input.placeholder = "اختر من الكلمات بالأسفل أو اكتب الإجابة هنا...";
+        input.placeholder = "Pick from the words below or type your answer here...";
         input.value = existing ? existing.selected : "";
         input.disabled = Boolean(existing);
 
         const checkBtn = document.createElement("button");
         checkBtn.className = "btn";
-        checkBtn.textContent = "تحقق";
+        checkBtn.textContent = "Check";
         checkBtn.disabled = Boolean(existing);
 
         const submitFill = () => {
@@ -1350,7 +1350,7 @@
 
         const label = document.createElement("div");
         label.className = "chips-label";
-        label.textContent = "بنك الاختيارات السريعة (اضغط لتعبئة الفراغ):";
+        label.textContent = "Quick choice bank (click to fill the blank):";
         wrap.appendChild(label);
 
         const chips = document.createElement("div");
@@ -1412,36 +1412,36 @@
       finalFraction.textContent = `${correct} / ${total}`;
 
       if (pct >= 90) {
-        resultHeading.textContent = "ممتاز جداً! أداء رائع 🌟";
-        resultMessage.textContent = "أتقنت مفاهيم Chapter 4 (SDLC) بدرجة عالية جداً. استمر على هذا المستوى المميز!";
+        resultHeading.textContent = "Excellent! Great work 🌟";
+        resultMessage.textContent = "You have mastered the Chapter 4 (SDLC) concepts at a very high level. Keep up this outstanding standard.";
       } else if (pct >= 75) {
-        resultHeading.textContent = "جيد جداً! عمل ممتاز 👏";
-        resultMessage.textContent = "لديك فهم قوي لدورة حياة تطوير النظم. راجع الأسئلة الخاطئة بالأسفل لتصل للدرجة الكاملة.";
+        resultHeading.textContent = "Very good! Excellent work 👏";
+        resultMessage.textContent = "You have a strong grasp of the systems development life cycle. Review the questions you missed below to reach a perfect score.";
       } else if (pct >= 50) {
-        resultHeading.textContent = "جيد، تحتاج لمراجعة بسيطة 💪";
-        resultMessage.textContent = "أحسنت المحاولة! ركّز على الفروق بين Waterfall و Agile و Spiral وأنواع الاختبارات والجدوى.";
+        resultHeading.textContent = "Good, with a little review needed 💪";
+        resultMessage.textContent = "Good try. Focus on the differences between Waterfall, Agile, and Spiral, and on the types of testing and feasibility.";
       } else {
-        resultHeading.textContent = "لا تيأس، جرّب المراجعة وإعادة الاختبار 📚";
-        resultMessage.textContent = "راجع ملخص الفصل ثم أعد الاختبار، وستتحسن نتيجتك بشكل واضح في المرة القادمة.";
+        resultHeading.textContent = "Do not give up. Review and retake the quiz 📚";
+        resultMessage.textContent = "Review the chapter summary, then retake the quiz. Your score will clearly improve next time.";
       }
 
       // Build wrong / unanswered review
       const wrongOrSkipped = QUESTIONS.filter(q => !userAnswers[q.id] || !userAnswers[q.id].isCorrect);
-      wrongReview.innerHTML = `<h3 style="margin-bottom:0.85rem; color: var(--header);">مراجعة الأسئلة الخاطئة أو غير المجاب عنها (${wrongOrSkipped.length})</h3>`;
+      wrongReview.innerHTML = `<h3 style="margin-bottom:0.85rem; color: var(--header);">Review of incorrect or unanswered questions (${wrongOrSkipped.length})</h3>`;
 
       if (wrongOrSkipped.length === 0) {
-        wrongReview.innerHTML += `<p style="color: var(--correct-text); font-weight: 700;">ما شاء الله! أجبت على جميع الأسئلة الـ 50 بشكل صحيح 🎉</p>`;
+        wrongReview.innerHTML += `<p style="color: var(--correct-text); font-weight: 700;">Perfect. You answered all 50 questions correctly 🎉</p>`;
       } else {
         wrongOrSkipped.forEach(q => {
           const ua = userAnswers[q.id];
-          let userText = "لم تتم الإجابة";
+          let userText = "Not answered";
           let correctText = "";
           if (q.type === "mcq") {
             if (ua) userText = q.options[ua.selected];
             correctText = q.options[q.answer];
           } else if (q.type === "tf") {
-            if (ua) userText = ua.selected ? "صح (True)" : "خطأ (False)";
-            correctText = q.answer ? "صح (True)" : "خطأ (False)";
+            if (ua) userText = ua.selected ? "True" : "False";
+            correctText = q.answer ? "True" : "False";
           } else {
             if (ua) userText = ua.selected;
             correctText = q.answer;
@@ -1450,10 +1450,10 @@
           const item = document.createElement("div");
           item.className = "review-item";
           item.innerHTML = `
-            <h4>سؤال #${q.id}: ${q.question}</h4>
-            <p style="color: var(--wrong-text);"><strong>إجابتك:</strong> ${userText}</p>
-            <p style="color: var(--correct-text);"><strong>الإجابة الصحيحة:</strong> ${correctText}</p>
-            <p style="color: var(--muted);"><strong>الشرح:</strong> ${q.explanation}</p>
+            <h4>Question #${q.id}: ${q.question}</h4>
+            <p style="color: var(--wrong-text);"><strong>Your answer:</strong> ${userText}</p>
+            <p style="color: var(--correct-text);"><strong>Correct answer:</strong> ${correctText}</p>
+            <p style="color: var(--muted);"><strong>Explanation:</strong> ${q.explanation}</p>
           `;
           wrongReview.appendChild(item);
         });
