@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار تفاعلي: Chapter 4 - SDLC (دورة حياة تطوير النظم)</title>
+  <style>
+    :root {
+      --bg: #FFFDF5;
+      --surface: #F7F3E3;
+      --surface-strong: #EFE9D2;
+      --text: #2E2A23;
+      --muted: #5C5647;
+      --header: #3B3A2A;
+      --accent: #4A4E35;
+      --accent-hover: #3B3E2A;
+      --highlight: #FACC15;
+      --highlight-soft: #FEF3C7;
+      --correct-bg: #E6F4EA;
+      --correct-border: #2E7D32;
+      --correct-text: #1B5E20;
+      --wrong-bg: #FDECEA;
+      --wrong-border: #C62828;
+      --wrong-text: #8E0000;
+      --border: #D9D2B8;
+      --shadow: 0 8px 24px rgba(59, 58, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--header);
+      color: #FFFDF5;
+      padding: 1.25rem 1rem 1rem;
+      box-shadow: 0 4px 16px rgba(46, 42, 35, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 800;
+      color: #FFFDF5;
+      letter-spacing: 0.1px;
+    }
+
+    .title-group p {
+      font-size: 0.9rem;
+      color: #E6DFC5;
+    }
+
+    .score-pill {
+      background: rgba(250, 204, 21, 0.18);
+      border: 1.5px solid var(--highlight);
+      color: #FFFDF5;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .score-pill span {
+      color: var(--highlight);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: rgba(255, 253, 245, 0.16);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #EAB308, #FACC15);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: rgba(255, 253, 245, 0.12);
+      color: #F4EFE0;
+      border: 1px solid rgba(255, 253, 245, 0.25);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 253, 245, 0.22);
+    }
+
+    .tab-btn.active {
+      background: var(--highlight);
+      color: #2E2A23;
+      border-color: var(--highlight);
+      font-weight: 800;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--header);
+      color: #FFFDF5;
+    }
+
+    .badge.mcq { background: #4A4E35; }
+    .badge.tf { background: #6B5B3E; }
+    .badge.fill { background: #7C5C24; }
+
+    .q-counter {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 120px;
+      padding: 0.05rem 0.65rem;
+      margin: 0 0.2rem;
+      border-bottom: 3px solid var(--accent);
+      background: var(--highlight-soft);
+      color: var(--header);
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* Options Grid */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+
+    .options-list.tf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      background: #FFFDF5;
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-strong);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface-strong);
+      color: var(--header);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--correct-border);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--wrong-border);
+      color: #fff;
+    }
+
+    /* Fill in the blank area */
+    .fill-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .fill-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .fill-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #FFFDF5;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .fill-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(74, 78, 53, 0.15);
+    }
+
+    .chips-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip-btn {
+      background: #FFFDF5;
+      color: var(--header);
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      background: var(--highlight);
+      border-color: var(--header);
+      color: var(--text);
+    }
+
+    .chip-btn.selected {
+      background: var(--accent);
+      color: #FFFDF5;
+    }
+
+    /* Explanation box */
+    .feedback-box {
+      margin-top: 1.15rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      border-right: 5px solid var(--accent);
+      background: #FFFDF5;
+      font-size: 0.95rem;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .feedback-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent);
+      color: #FFFDF5;
+      border: none;
+      border-radius: 12px;
+      padding: 0.68rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface-strong);
+      color: var(--header);
+      border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #E4DCC0;
+    }
+
+    .btn-highlight {
+      background: var(--highlight);
+      color: #2E2A23;
+      border: 1.5px solid #EAB308;
+    }
+    .btn-highlight:hover:not(:disabled) {
+      background: #EAB308;
+    }
+
+    /* Navigation bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Question Map */
+    .q-map-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--header);
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 0.4rem;
+    }
+
+    .map-dot {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFDF5;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .map-dot:hover {
+      border-color: var(--accent);
+    }
+
+    .map-dot.current {
+      outline: 2.5px solid var(--highlight);
+      border-color: var(--header);
+      font-weight: 800;
+    }
+
+    .map-dot.answered-correct {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #fff;
+    }
+
+    .map-dot.answered-wrong {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #fff;
+    }
+
+    /* Results Screen */
+    .results-card {
+      display: none;
+      text-align: center;
+    }
+    .results-card.show { display: block; }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--header);
+      border: 6px solid var(--highlight);
+      color: #FFFDF5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    .score-circle .big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--highlight);
+      line-height: 1.1;
+    }
+
+    .score-circle .small {
+      font-size: 0.9rem;
+      color: #EFE9D2;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .wrong-review {
+      text-align: right;
+      margin-top: 1.5rem;
+      border-top: 2px dashed var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .review-item {
+      background: #FFFDF5;
+      border: 1.5px solid var(--border);
+      border-right: 5px solid var(--wrong-border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .review-item p {
+      font-size: 0.88rem;
+      margin: 0.15rem 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.1rem; }
+      .options-list.tf-grid { grid-template-columns: 1fr; }
+      .nav-bar { flex-direction: column; align-items: stretch; }
+      .nav-bar .btn { width: 100%; }
+    }
+
+    @media print {
+      .app-header { position: static; background: #fff; color: #000; box-shadow: none; }
+      .filter-tabs, .nav-bar, #quizSection, #mapCard, .results-actions { display: none !important; }
+      .results-card { display: block !important; box-shadow: none; border: 1px solid #ccc; }
+      .score-circle { background: #fff; color: #000; }
+      .score-circle .big, .score-circle .small { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>اختبار تفاعلي: Chapter 4 - SDLC (دورة حياة تطوير النظم)</h1>
+          <p>50 سؤالاً متنوعاً (MCQ • صح وخطأ • أكمل) — جاهز للمراجعة الفورية</p>
+        </div>
+        <div class="score-pill" id="liveScore">النتيجة: <span>0</span> / 50</div>
+      </div>
+
+      <div class="progress-wrap" aria-label="نسبة التقدم في الاختبار">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <nav class="filter-tabs" aria-label="تصفية الأسئلة حسب النوع">
+        <button class="tab-btn active" data-filter="all">الكل (50)</button>
+        <button class="tab-btn" data-filter="mcq">MCQ (25)</button>
+        <button class="tab-btn" data-filter="tf">صح وخطأ (15)</button>
+        <button class="tab-btn" data-filter="fill">أكمل (10)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Quiz Card -->
+    <section class="card" id="quizSection">
+      <div class="q-meta">
+        <span class="badge mcq" id="qTypeBadge">اختيار من متعدد (MCQ)</span>
+        <span class="q-counter" id="qCounter">سؤال 1 من 50</span>
+      </div>
+
+      <h2 class="q-text" id="qText"></h2>
+      <div id="answerArea"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div id="feedbackDesc"></div>
+      </div>
+
+      <div class="nav-bar">
+        <button class="btn btn-secondary" id="prevBtn">السابق</button>
+        <button class="btn btn-highlight" id="finishBtn">إنهاء وعرض النتيجة</button>
+        <button class="btn" id="nextBtn">التالي</button>
+      </div>
+    </section>
+
+    <!-- Question Jump Map -->
+    <section class="card" id="mapCard">
+      <div class="q-map-title">
+        <span>خريطة الأسئلة (اضغط للانتقال السريع)</span>
+        <span id="answeredCount" style="color: var(--muted); font-size: 0.84rem;">تمت الإجابة على 0 من 50</span>
+      </div>
+      <div class="q-map" id="qMap"></div>
+    </section>
+
+    <!-- Results Screen -->
+    <section class="card results-card" id="resultsCard">
+      <div class="score-circle">
+        <div class="big" id="finalPercent">0%</div>
+        <div class="small" id="finalFraction">0 / 50</div>
+      </div>
+      <h2 id="resultHeading" style="margin-bottom: 0.35rem; color: var(--header);">أحسنت!</h2>
+      <p id="resultMessage" style="color: var(--muted); max-width: 600px; margin: 0 auto;"></p>
+
+      <div class="results-actions">
+        <button class="btn btn-highlight" id="restartBtn">إعادة الاختبار</button>
+        <button class="btn btn-secondary" id="backToQuizBtn">العودة لمراجعة الأسئلة</button>
+        <button class="btn" id="printBtn">تصدير / طباعة النتيجة</button>
+      </div>
+
+      <div class="wrong-review" id="wrongReview"></div>
+    </section>
+  </main>
+
+  <footer>
+    تم إعداد هذا الاختبار التفاعلي وفق محتوى Chapter 4: The Systems Development Life Cycle (SDLC) — يعمل 100% بدون إنترنت.
+  </footer>
+
+  <script>
+    // Complete 50-question bank from Chapter 4 (SDLC)
+    const QUESTIONS = [
+      // ====== 25 MCQ Questions ======
+      {
+        id: 1, type: "mcq",
+        question: "ما التعريف الأدق لـ SDLC (دورة حياة تطوير النظم)؟",
+        options: [
+          "عملية منظمة لتطوير وتنفيذ وصيانة نظم المعلومات",
+          "برنامج جاهز لإدارة قواعد البيانات العلائقية",
+          "بروتوكول شبكي لنقل البيانات بين الأجهزة",
+          "لغة برمجة مخصصة لتصميم واجهات الويب"
+        ],
+        answer: 0,
+        explanation: "SDLC هي عملية منظمة تشمل التطوير والتنفيذ والصيانة لنظام المعلومات من البداية وحتى التشغيل المستمر."
+      },
+      {
+        id: 2, type: "mcq",
+        question: "أي ترتيب يمثل المراحل الخمس الأساسية لـ SDLC بالترتيب الصحيح؟",
+        options: [
+          "Design → Investigation → Analysis → Implementation → Maintenance",
+          "Investigation → Analysis → Design → Implementation → Maintenance",
+          "Analysis → Investigation → Implementation → Design → Maintenance",
+          "Investigation → Design → Analysis → Maintenance → Implementation"
+        ],
+        answer: 1,
+        explanation: "الترتيب الأساسي هو: الفحص والتحقيق (Investigation)، التحليل (Analysis)، التصميم (Design)، التنفيذ (Implementation)، الصيانة (Maintenance)."
+      },
+      {
+        id: 3, type: "mcq",
+        question: "ما الذي يميز طبيعة عمل مراحل SDLC في الواقع العملي؟",
+        options: [
+          "عملية خطية لا تسمح بالرجوع للخلف مطلقاً",
+          "عملية تكرارية ومترابطة (Iterative & Interdependent) قد تتداخل فيها المراحل",
+          "عملية عشوائية بدون توثيق أو خطوات",
+          "عملية تقتصر على مرحلة التصميم فقط"
+        ],
+        answer: 1,
+        explanation: "يؤكد الفصل أن SDLC عملية تكرارية ومترابطة حيث قد تتداخل المراحل أو تتكرر عند الحاجة."
+      },
+      {
+        id: 4, type: "mcq",
+        question: "ماذا يُقصد بمفهوم Systems Thinking (التفكير المنظومي)؟",
+        options: [
+          "فهم كيفية عمل أجزاء النظام المختلفة معاً وتأثير كل منها على الآخر",
+          "شراء أسرع أجهزة كمبيوتر متاحة في السوق",
+          "كتابة الكود البرمجي بأقصر عدد من السطور",
+          "استبدال الموظفين بالأنظمة الآلية بالكامل"
+        ],
+        answer: 0,
+        explanation: "التفكير المنظومي يعني إدراك الترابط بين مكونات النظام وكيف يؤثر كل جزء في الأجزاء الأخرى لتحقيق الهدف العام."
+      },
+      {
+        id: 5, type: "mcq",
+        question: "أي نوع من دراسات الجدوى يجيب عن السؤال: «هل التكنولوجيا والأجهزة والبرامج المطلوبة متاحة وقابلة للاستخدام؟»",
+        options: [
+          "Technical Feasibility (الجدوى التقنية)",
+          "Operational Feasibility (الجدوى التشغيلية)",
+          "Financial Feasibility (الجدوى المالية)",
+          "Legal and Ethical Feasibility (الجدوى القانونية والأخلاقية)"
+        ],
+        answer: 0,
+        explanation: "الجدوى التقنية تتحقق من توفر وإمكانية استخدام التكنولوجيا اللازمة لتنفيذ النظام."
+      },
+      {
+        id: 6, type: "mcq",
+        question: "أي دراسة جدوى تركز على مدى ملاءمة النظام لطريقة عمل المؤسسة وقدرة الموظفين على استخدامه؟",
+        options: [
+          "Financial Feasibility",
+          "Operational Feasibility",
+          "Technical Feasibility",
+          "Legal Feasibility"
+        ],
+        answer: 1,
+        explanation: "الجدوى التشغيلية تقيس مدى نجاح عمل النظام داخل بيئة المؤسسة وتقبل الموظفين له."
+      },
+      {
+        id: 7, type: "mcq",
+        question: "عندما تقرر شركة شراء برنامج جاهز بدلاً من برمجته من الصفر، يُسمى هذا الحل:",
+        options: [
+          "Custom Development",
+          "Off-the-Shelf Software",
+          "End-User Development",
+          "Prototyping"
+        ],
+        answer: 1,
+        explanation: "Off-the-Shelf Software يعني شراء برامج جاهزة بدلاً من التطوير المخصص (Custom Development)."
+      },
+      {
+        id: 8, type: "mcq",
+        question: "أي من البدائل التالية يعني دمج أكثر من حل تقني معاً (مثل برنامج جاهز مع تطوير مخصص أو سحابي)؟",
+        options: [
+          "Hybrid Solutions (الحلول الهجينة)",
+          "Cloud Solutions",
+          "Custom Development",
+          "Big Bang Deployment"
+        ],
+        answer: 0,
+        explanation: "الحلول الهجينة (Hybrid Solutions) تجمع بين أكثر من نوع من الحلول لتحقيق أفضل ملاءمة."
+      },
+      {
+        id: 9, type: "mcq",
+        question: "أي من العوامل التالية يُعد من معايير تقييم بدائل الحلول في Chapter 4؟",
+        options: [
+          "Performance, Cost, Scalability, Risk",
+          "Color, Font, Logo, Slogan",
+          "CPU Speed, Screen Size, RAM, Keyboard",
+          "IPv4, IPv6, MAC, ARP"
+        ],
+        answer: 0,
+        explanation: "عوامل تقييم البدائل تشمل الأداء (Performance)، التكلفة (Cost)، قابلية التوسع (Scalability)، والمخاطر (Risk)."
+      },
+      {
+        id: 10, type: "mcq",
+        question: "في تطبيق بنكي: «السماح للمستخدم بتحويل الأموال» يُعد مثالاً على:",
+        options: [
+          "Functional Requirement (متطلب وظيفي)",
+          "Non-Functional Requirement (متطلب غير وظيفي)",
+          "Physical Design",
+          "Data Migration"
+        ],
+        answer: 0,
+        explanation: "المتطلب الوظيفي يصف ما يجب أن يفعله النظام، مثل تنفيذ تحويل الأموال في تطبيق البنك."
+      },
+      {
+        id: 11, type: "mcq",
+        question: "في نفس التطبيق البنكي: «أن يكون النظام سريعاً وآمناً وسهل الاستخدام» يُعد مثالاً على:",
+        options: [
+          "Non-Functional Requirements (متطلبات غير وظيفية)",
+          "Functional Requirements (متطلبات وظيفية)",
+          "Use Cases",
+          "KPIs"
+        ],
+        answer: 0,
+        explanation: "المتطلبات غير الوظيفية تصف جودة أداء النظام مثل السرعة والأمان وسهولة الاستخدام."
+      },
+      {
+        id: 12, type: "mcq",
+        question: "أي أسلوب من أساليب جمع المتطلبات يعتمد على استبيانات مكتوبة لجمع معلومات من عدد كبير من المستخدمين؟",
+        options: [
+          "Interviews",
+          "Surveys (الاستبيانات)",
+          "Process Mapping",
+          "Unit Testing"
+        ],
+        answer: 1,
+        explanation: "Surveys تعتمد على توزيع استبيانات لجمع المتطلبات من المستخدمين."
+      },
+      {
+        id: 13, type: "mcq",
+        question: "في طريقة MoSCoW لتحديد أولويات المتطلبات، أي فئة تعني «متطلبات أساسية لا بد من وجودها»؟",
+        options: [
+          "Must Have",
+          "Should Have",
+          "Could Have",
+          "Won't Have"
+        ],
+        answer: 0,
+        explanation: "Must Have تمثل المتطلبات الأساسية الإلزامية لنجاح النظام."
+      },
+      {
+        id: 14, type: "mcq",
+        question: "ما الفرق الأساسي بين Logical Design و Physical Design؟",
+        options: [
+          "الأول يصف ماذا يجب أن يفعل النظام، والثاني يصف كيف سيُنفّذ بالأجهزة والبرامج",
+          "الأول خاص بالتسويق، والثاني خاص بالموارد البشرية",
+          "الأول يختبر الأمان، والثاني يختبر السرعة",
+          "لا يوجد فرق بينهما في التصميم"
+        ],
+        answer: 0,
+        explanation: "Logical Design يحدد الوظائف وما يفعله النظام، بينما Physical Design يحدد طريقة التنفيذ الفعلي بالأجهزة والبرمجيات."
+      },
+      {
+        id: 15, type: "mcq",
+        question: "ما المصطلح الذي يعبر عن التجربة الكلية للمستخدم ومدى سهولة وراحة استخدام النظام؟",
+        options: [
+          "UX (User Experience)",
+          "UI (User Interface)",
+          "API",
+          "TCO"
+        ],
+        answer: 0,
+        explanation: "UX هي تجربة المستخدم الشاملة، بينما UI هي الواجهة التي يتفاعل من خلالها المستخدم مع النظام."
+      },
+      {
+        id: 16, type: "mcq",
+        question: "أي منهج تطوير يعتمد على تقسيم المشروع لأجزاء صغيرة مع تقييم وملاحظات مستمرة من العملاء؟",
+        options: [
+          "Waterfall",
+          "Agile",
+          "Big Bang",
+          "Traditional Fixed SDLC"
+        ],
+        answer: 1,
+        explanation: "منهج Agile يطور النظام في دورات صغيرة متكررة ويعتمد على التغذية الراجعة المستمرة والمرونة العالية."
+      },
+      {
+        id: 17, type: "mcq",
+        question: "ما الغرض الرئيسي من استخدام أسلوب Prototyping (النماذج المبدئية)؟",
+        options: [
+          "إنشاء نموذج أولي لتوضيح المتطلبات والحصول على رأي المستخدم مبكراً",
+          "حذف مرحلة التحليل بالكامل",
+          "تثبيت النظام على أجهزة العملاء النهائية مباشرة",
+          "مراقبة أداء الخادم بعد الإطلاق"
+        ],
+        answer: 0,
+        explanation: "Prototyping يساعد في توضيح المتطلبات وتقليل سوء الفهم من خلال نموذج مبدئي يراجعه المستخدم."
+      },
+      {
+        id: 18, type: "mcq",
+        question: "أي نوع من الاختبارات يركز على اختبار تفاعل الأجزاء المختلفة بعد ربطها معاً؟",
+        options: [
+          "Unit Testing",
+          "Integration Testing (اختبار التكامل)",
+          "Security Testing",
+          "Performance Testing"
+        ],
+        answer: 1,
+        explanation: "Integration Testing يتحقق من أن المكونات المختلفة تعمل معاً بشكل سليم بعد ربطها."
+      },
+      {
+        id: 19, type: "mcq",
+        question: "أي استراتيجية نشر (Deployment) تعتمد على تجربة النظام مع مجموعة صغيرة أولاً قبل تعميمه؟",
+        options: [
+          "Pilot Launch (الإطلاق التجريبي)",
+          "Big Bang",
+          "Phased Rollout",
+          "Data Migration"
+        ],
+        answer: 0,
+        explanation: "Pilot Launch يطلق النظام لمجموعة محدودة من المستخدمين لاختباره في بيئة فعلية قبل التعميم."
+      },
+      {
+        id: 20, type: "mcq",
+        question: "أي استراتيجية نشر تعني تشغيل النظام تدريجياً على مراحل؟",
+        options: [
+          "Phased Rollout",
+          "Big Bang",
+          "Pilot Launch",
+          "Unit Testing"
+        ],
+        answer: 0,
+        explanation: "Phased Rollout ينقل المؤسسة للنظام الجديد على مراحل تدريجية لتقليل المخاطر."
+      },
+      {
+        id: 21, type: "mcq",
+        question: "ما المقصود بـ Strategic Alignment كأحد الاعتبارات الحرجة في تطوير النظم؟",
+        options: [
+          "أن يدعم النظام الأهداف الاستراتيجية للمؤسسة",
+          "أن يستخدم النظام أرخص لغة برمجة",
+          "أن يعمل النظام بدون إنترنت دائماً",
+          "أن يتولى المورد الخارجي إدارة الموظفين"
+        ],
+        answer: 0,
+        explanation: "المواءمة الاستراتيجية (Strategic Alignment) تعني أن يكون النظام متوافقاً مع رؤية وأهداف المؤسسة."
+      },
+      {
+        id: 22, type: "mcq",
+        question: "أي نموذج تطوير يُعد الأنسب لمشروع حكومي ذي متطلبات ثابتة وجدول زمني وتوثيق صارمين؟",
+        options: [
+          "Waterfall Model",
+          "Agile Model",
+          "Prototyping",
+          "End-User Development"
+        ],
+        answer: 0,
+        explanation: "Waterfall مناسب للمشاريع ذات المتطلبات الواضحة والثابتة والتي تتطلب توثيقاً دقيقاً وتسلسلاً واضحاً."
+      },
+      {
+        id: 23, type: "mcq",
+        question: "ما أبرز سبب يجعل نموذج Spiral أعلى تكلفة من Waterfall؟",
+        options: [
+          "تحليل المخاطر المتكرر وتكرار دورات التطوير والتقييم",
+          "عدم وجود أي مرحلة تخطيط",
+          "الاعتماد على برامج مجانية غير موثوقة",
+          "إلغاء مرحلة الاختبار نهائياً"
+        ],
+        answer: 0,
+        explanation: "Spiral يكرر دورات التطوير والتقييم مع تحليل مخاطر متعمق في كل دورة، مما يزيد التكلفة والوقت."
+      },
+      {
+        id: 24, type: "mcq",
+        question: "كيف يختلف إشراك أصحاب المصلحة (Stakeholders) في Agile مقارنة بـ Waterfall؟",
+        options: [
+          "في Agile يكون الإشراك مستمراً، بينما في Waterfall يتركز في المتطلبات والمراجعة",
+          "في Waterfall يكون يومياً ومستمراً، وفي Agile في النهاية فقط",
+          "لا يوجد إشراك لأصحاب المصلحة في Agile",
+          "كلاهما يمنع إشراك المستخدمين قبل التشغيل"
+        ],
+        answer: 0,
+        explanation: "يتطلب Agile مشاركة مستمرة للعملاء وأصحاب المصلحة طوال المشروع لتقديم الملاحظات."
+      },
+      {
+        id: 25, type: "mcq",
+        question: "في دراسة حالة نظام إدارة المستشفى (Hospital Management System)، أي وصف يمثل HLD؟",
+        options: [
+          "التصميم العام للنظام ومكوناته الرئيسية (Overall System Architecture)",
+          "التفاصيل الدقيقة لكل مكون على حدة",
+          "نقل بيانات المرضى من النظام القديم",
+          "تدريب الممرضين على الشاشات"
+        ],
+        answer: 0,
+        explanation: "HLD (High-Level Design) يوضح المعمارية العامة للنظام، أما LLD فيتناول التفاصيل الدقيقة لكل جزء."
+      },
+
+      // ====== 15 True / False Questions ======
+      {
+        id: 26, type: "tf",
+        question: "مراحل SDLC يجب أن تحدث مرة واحدة فقط وبترتيب صارم دون أي تداخل أو تكرار.",
+        answer: false,
+        explanation: "خطأ: SDLC عملية تكرارية ومترابطة، وقد تتداخل المراحل أو يتم الرجوع لمرحلة سابقة."
+      },
+      {
+        id: 27, type: "tf",
+        question: "الجدوى المالية (Financial Feasibility) تسأل ما إذا كانت الفوائد المتوقعة تستحق التكاليف المصروفة.",
+        answer: true,
+        explanation: "صح: تقيس الجدوى المالية العائد والمنافع مقارنة بتكلفة التطوير والتشغيل."
+      },
+      {
+        id: 28, type: "tf",
+        question: "المتطلبات غير الوظيفية (Non-Functional Requirements) تصف المهام والوظائف التي يجب أن ينفذها النظام.",
+        answer: false,
+        explanation: "خطأ: المتطلبات الوظيفية (Functional) هي التي تصف ماذا يفعل النظام، أما غير الوظيفية فتصف جودة الأداء مثل السرعة والأمان."
+      },
+      {
+        id: 29, type: "tf",
+        question: "في تصنيف MoSCoW، فئة Won't Have تعني متطلبات لن يتم تضمينها في الوقت الحالي.",
+        answer: true,
+        explanation: "صح: Won't Have تشير إلى العناصر المؤجلة وغير المشمولة في الإصدار الحالي."
+      },
+      {
+        id: 30, type: "tf",
+        question: "التصميم المنطقي (Logical Design) يصف كيف سيتم تنفيذ النظام فعلياً باستخدام الأجهزة والبرامج.",
+        answer: false,
+        explanation: "خطأ: هذا وصف التصميم المادي (Physical Design)، أما التصميم المنطقي فيصف ماذا يجب أن يفعل النظام."
+      },
+      {
+        id: 31, type: "tf",
+        question: "من عيوب أسلوب Prototyping أن المستخدمين قد يظنون أن النموذج المبدئي هو النظام النهائي.",
+        answer: true,
+        explanation: "صح: قد يحدث سوء فهم بأن النموذج الأولي جاهز للاستخدام النهائي."
+      },
+      {
+        id: 32, type: "tf",
+        question: "تطوير المستخدم النهائي (End-User Development) يقلل دائماً من مخاطر الأمان وضعف التوثيق.",
+        answer: false,
+        explanation: "خطأ: على العكس، من أبرز مخاطره مشاكل الأمان وضعف التوثيق وغياب التوحيد القياسي."
+      },
+      {
+        id: 33, type: "tf",
+        question: "اختبار قبول المستخدم (UAT) ينفذه المستخدمون للتأكد من أن النظام يلبي احتياجاتهم الفعلية.",
+        answer: true,
+        explanation: "صح: UAT هو التحقق النهائي من طرف المستخدمين قبل التشغيل الفعلي."
+      },
+      {
+        id: 34, type: "tf",
+        question: "استراتيجية النشر Big Bang تعني استبدال النظام القديم بالجديد تدريجياً على عدة مراحل.",
+        answer: false,
+        explanation: "خطأ: Big Bang تعني استبدال النظام القديم بالجديد دفعة واحدة، بينما التدريجي هو Phased Rollout."
+      },
+      {
+        id: 35, type: "tf",
+        question: "إجمالي تكلفة الملكية (TCO) يشمل سعر الشراء بالإضافة إلى تكاليف التشغيل والصيانة والتحديثات.",
+        answer: true,
+        explanation: "صح: TCO لا يقتصر على تكلفة الشراء فقط بل يشمل كل التكاليف طوال عمر النظام."
+      },
+      {
+        id: 36, type: "tf",
+        question: "نموذج Waterfall هو الخيار الأفضل للمشاريع التي تتغير متطلباتها باستمرار وبسرعة.",
+        answer: false,
+        explanation: "خطأ: Agile هو الأنسب للمتطلبات المتغيرة، بينما Waterfall يناسب المتطلبات الثابتة."
+      },
+      {
+        id: 37, type: "tf",
+        question: "يتطلب نموذج Agile تواصلاً جيداً ومشاركة مستمرة من العملاء وأصحاب المصلحة.",
+        answer: true,
+        explanation: "صح: المشاركة المستمرة والتغذية الراجعة عنصر أساسي في نجاح Agile."
+      },
+      {
+        id: 38, type: "tf",
+        question: "يركز نموذج Spiral بقوة على تحليل المخاطر في كل دورة من دورات التطوير.",
+        answer: true,
+        explanation: "صح: تحليل المخاطر هو المحرك الأساسي لنموذج Spiral."
+      },
+      {
+        id: 39, type: "tf",
+        question: "التصميم عالي المستوى (HLD) يصف التفاصيل البرمجية الدقيقة لكل مكون منفرد في النظام.",
+        answer: false,
+        explanation: "خطأ: التفاصيل الدقيقة لكل مكون تخص التصميم منخفض المستوى (LLD)، أما HLD فيوضح المعمارية العامة."
+      },
+      {
+        id: 40, type: "tf",
+        question: "تُستخدم مؤشرات الأداء الرئيسية (KPIs) لقياس مدى نجاح النظام في تحقيق أهدافه.",
+        answer: true,
+        explanation: "صح: KPIs مقاييس لتقييم أداء النظام ونجاحه بعد التنفيذ."
+      },
+
+      // ====== 10 Complete (Fill-in-the-blank) Questions ======
+      {
+        id: 41, type: "fill",
+        question: "المرحلة الأولى في SDLC التي نحدد فيها المشكلة وندرس احتياجات المؤسسة هي _____.",
+        answer: "Investigation",
+        choices: ["Investigation", "Maintenance", "Deployment", "Unit Testing"],
+        explanation: "مرحلة Investigation هي نقطة البداية لتحديد المشكلة وفهم احتياجات المؤسسة."
+      },
+      {
+        id: 42, type: "fill",
+        question: "دراسة الجدوى التي تتحقق من التزام النظام بالقوانين وحقوق المستخدمين والخصوصية تُسمى _____ Feasibility.",
+        answer: "Legal and Ethical",
+        choices: ["Legal and Ethical", "Financial", "Technical", "Operational"],
+        explanation: "الجدوى القانونية والأخلاقية (Legal and Ethical Feasibility) تضمن الامتثال للقوانين والخصوصية."
+      },
+      {
+        id: 43, type: "fill",
+        question: "الواجهات التي تسمح للأنظمة البرمجية المختلفة بالتواصل وتبادل البيانات مع بعضها تُسمى _____.",
+        answer: "APIs",
+        choices: ["APIs", "KPIs", "UAT", "TCO"],
+        explanation: "APIs (واجهات برمجة التطبيقات) تتيح تكامل الأنظمة البرمجية المختلفة وتواصلها."
+      },
+      {
+        id: 44, type: "fill",
+        question: "نوع الاختبار الذي يركز على فحص كل جزء أو مكون برمجي على حدة يُسمى _____.",
+        answer: "Unit Testing",
+        choices: ["Unit Testing", "System Testing", "Integration Testing", "Security Testing"],
+        explanation: "Unit Testing هو اختبار الوحدات والمكونات الفردية بشكل منفصل."
+      },
+      {
+        id: 45, type: "fill",
+        question: "اللحظة التي يصبح فيها النظام الجديد متاحاً ويعمل فعلياً داخل المؤسسة تُسمى _____.",
+        answer: "Go-Live",
+        choices: ["Go-Live", "Process Mapping", "Prototyping", "Analysis"],
+        explanation: "Go-Live هي نقطة التشغيل الفعلي للنظام."
+      },
+      {
+        id: 46, type: "fill",
+        question: "عملية نقل البيانات من النظام القديم إلى النظام الجديد تُعرف باسم _____.",
+        answer: "Data Migration",
+        choices: ["Data Migration", "Change Management", "Risk Analysis", "Vendor Management"],
+        explanation: "Data Migration هي ترحيل البيانات من النظام السابق للنظام الجديد."
+      },
+      {
+        id: 47, type: "fill",
+        question: "النموذج الأنسب للمشاريع الكبيرة والمعقدة وعالية المخاطر هو نموذج _____.",
+        answer: "Spiral",
+        choices: ["Spiral", "Waterfall", "Big Bang", "Phased Rollout"],
+        explanation: "Spiral Model يجمع بين التكرار وتحليل المخاطر المتعمق في كل دورة."
+      },
+      {
+        id: 48, type: "fill",
+        question: "النموذج الذي يتبع تسلسلاً ثابتاً من المراحل بحيث تكتمل كل مرحلة قبل بدء التالية هو نموذج _____.",
+        answer: "Waterfall",
+        choices: ["Waterfall", "Agile", "Spiral", "Hybrid"],
+        explanation: "Waterfall Model نموذج تتابعي خطي (Sequential)."
+      },
+      {
+        id: 49, type: "fill",
+        question: "في دراسة حالة نظام المستشفى، يُطلق على التصميم العام ومعمارية النظام اسم _____.",
+        answer: "HLD",
+        choices: ["HLD", "LLD", "UAT", "UI"],
+        explanation: "HLD تعني High-Level Design أي التصميم العام للنظام ومكوناته الرئيسية."
+      },
+      {
+        id: 50, type: "fill",
+        question: "في دراسة حالة نظام المستشفى، يُطلق على التصميم التفصيلي لكل مكون منفرد اسم _____.",
+        answer: "LLD",
+        choices: ["LLD", "HLD", "KPI", "API"],
+        explanation: "LLD تعني Low-Level Design أي التصميم التفصيلي الدقيق لكل جزء من أجزاء النظام."
+      }
+    ];
+
+    // State
+    let currentFilter = "all";
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    // userAnswers[q.id] = { selected: any, isCorrect: boolean }
+    const userAnswers = {};
+
+    // DOM Elements
+    const qTypeBadge = document.getElementById("qTypeBadge");
+    const qCounter = document.getElementById("qCounter");
+    const qText = document.getElementById("qText");
+    const answerArea = document.getElementById("answerArea");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDesc = document.getElementById("feedbackDesc");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const liveScore = document.getElementById("liveScore");
+    const progressBar = document.getElementById("progressBar");
+    const qMap = document.getElementById("qMap");
+    const answeredCount = document.getElementById("answeredCount");
+    const quizSection = document.getElementById("quizSection");
+    const mapCard = document.getElementById("mapCard");
+    const resultsCard = document.getElementById("resultsCard");
+    const finalPercent = document.getElementById("finalPercent");
+    const finalFraction = document.getElementById("finalFraction");
+    const resultHeading = document.getElementById("resultHeading");
+    const resultMessage = document.getElementById("resultMessage");
+    const wrongReview = document.getElementById("wrongReview");
+
+    // Helpers
+    function updateHeaderStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const correctCount = answeredKeys.filter(id => userAnswers[id].isCorrect).length;
+      liveScore.innerHTML = `النتيجة: <span>${correctCount}</span> / ${QUESTIONS.length}`;
+      const pct = Math.round((answeredKeys.length / QUESTIONS.length) * 100);
+      progressBar.style.width = `${pct}%`;
+      answeredCount.textContent = `تمت الإجابة على ${answeredKeys.length} من ${QUESTIONS.length}`;
+    }
+
+    function renderMap() {
+      qMap.innerHTML = "";
+      filteredQuestions.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "map-dot";
+        dot.textContent = q.id;
+        dot.title = `انتقل إلى السؤال ${q.id}`;
+        if (idx === currentIndex) dot.classList.add("current");
+        if (userAnswers[q.id]) {
+          dot.classList.add(userAnswers[q.id].isCorrect ? "answered-correct" : "answered-wrong");
+        }
+        dot.addEventListener("click", () => {
+          currentIndex = idx;
+          resultsCard.classList.remove("show");
+          quizSection.style.display = "block";
+          mapCard.style.display = "block";
+          renderQuestion();
+        });
+        qMap.appendChild(dot);
+      });
+    }
+
+    function showFeedback(isCorrect, correctLabel, explanation) {
+      feedbackBox.className = "feedback-box show " + (isCorrect ? "is-correct" : "is-wrong");
+      feedbackTitle.textContent = isCorrect
+        ? "إجابة صحيحة! أحسنت."
+        : `إجابة غير صحيحة — الإجابة الصحيحة: ${correctLabel}`;
+      feedbackDesc.textContent = explanation;
+    }
+
+    function renderQuestion() {
+      const q = filteredQuestions[currentIndex];
+      if (!q) return;
+
+      // Badge & Counter
+      if (q.type === "mcq") {
+        qTypeBadge.className = "badge mcq";
+        qTypeBadge.textContent = "اختيار من متعدد (MCQ)";
+      } else if (q.type === "tf") {
+        qTypeBadge.className = "badge tf";
+        qTypeBadge.textContent = "صح وخطأ (True / False)";
+      } else {
+        qTypeBadge.className = "badge fill";
+        qTypeBadge.textContent = "أكمل الفراغ (Complete)";
+      }
+
+      qCounter.textContent = `سؤال ${currentIndex + 1} من ${filteredQuestions.length} (رقم #${q.id})`;
+
+      // Question text
+      const existing = userAnswers[q.id];
+      if (q.type === "fill") {
+        const displayVal = existing ? existing.selected : "________";
+        qText.innerHTML = q.question.replace("_____", `<span class="blank-slot" id="blankPreview">${displayVal}</span>`);
+      } else {
+        qText.textContent = q.question;
+      }
+
+      // Reset Feedback
+      feedbackBox.className = "feedback-box";
+      answerArea.innerHTML = "";
+
+      if (q.type === "mcq") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        const keys = ["أ", "ب", "ج", "د"];
+
+        q.options.forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-key">${keys[i]}</span><span>${optText}</span>`;
+
+          if (existing) {
+            btn.disabled = true;
+            if (i === q.answer) btn.classList.add("correct");
+            else if (i === existing.selected && !existing.isCorrect) btn.classList.add("wrong");
+          }
+
+          btn.addEventListener("click", () => {
+            if (userAnswers[q.id]) return;
+            const isCorrect = i === q.answer;
+            userAnswers[q.id] = { selected: i, isCorrect };
+            updateHeaderStats();
+            renderQuestion();
+          });
+
+          list.appendChild(btn);
+        });
+        answerArea.appendChild(list);
+
+        if (existing) {
+          showFeedback(existing.isCorrect, q.options[q.answer], q.explanation);
+        }
+      } else if (q.type === "tf") {
+        const list = document.createElement("div");
+        list.className = "options-list tf-grid";
+        const choices = [
+          { label: "صح (True)", value: true, key: "✓" },
+          { label: "خطأ (False)", value: false, key: "✗" }
+        ];
+
+        choices.forEach(c => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-key">${c.key}</span><span>${c.label}</span>`;
+
+          if (existing) {
+            btn.disabled = true;
+            if (c.value === q.answer) btn.classList.add("correct");
+            else if (c.value === existing.selected && !existing.isCorrect) btn.classList.add("wrong");
+          }
+
+          btn.addEventListener("click", () => {
+            if (userAnswers[q.id]) return;
+            const isCorrect = c.value === q.answer;
+            userAnswers[q.id] = { selected: c.value, isCorrect };
+            updateHeaderStats();
+            renderQuestion();
+          });
+
+          list.appendChild(btn);
+        });
+        answerArea.appendChild(list);
+
+        if (existing) {
+          showFeedback(existing.isCorrect, q.answer ? "صح (True)" : "خطأ (False)", q.explanation);
+        }
+      } else if (q.type === "fill") {
+        const wrap = document.createElement("div");
+        wrap.className = "fill-area";
+
+        const inputRow = document.createElement("div");
+        inputRow.className = "fill-input-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "fill-input";
+        input.placeholder = "اختر من الكلمات بالأسفل أو اكتب الإجابة هنا...";
+        input.value = existing ? existing.selected : "";
+        input.disabled = Boolean(existing);
+
+        const checkBtn = document.createElement("button");
+        checkBtn.className = "btn";
+        checkBtn.textContent = "تحقق";
+        checkBtn.disabled = Boolean(existing);
+
+        const submitFill = () => {
+          const val = input.value.trim();
+          if (!val || userAnswers[q.id]) return;
+          const isCorrect = val.toLowerCase() === q.answer.toLowerCase();
+          userAnswers[q.id] = { selected: val, isCorrect };
+          updateHeaderStats();
+          renderQuestion();
+        };
+
+        checkBtn.addEventListener("click", submitFill);
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") submitFill();
+        });
+        input.addEventListener("input", () => {
+          const slot = document.getElementById("blankPreview");
+          if (slot) slot.textContent = input.value.trim() || "________";
+        });
+
+        inputRow.appendChild(input);
+        inputRow.appendChild(checkBtn);
+        wrap.appendChild(inputRow);
+
+        const label = document.createElement("div");
+        label.className = "chips-label";
+        label.textContent = "بنك الاختيارات السريعة (اضغط لتعبئة الفراغ):";
+        wrap.appendChild(label);
+
+        const chips = document.createElement("div");
+        chips.className = "chips-grid";
+        q.choices.forEach(choice => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip-btn";
+          chip.textContent = choice;
+          chip.disabled = Boolean(existing);
+          if (existing && existing.selected.toLowerCase() === choice.toLowerCase()) {
+            chip.classList.add("selected");
+          }
+          chip.addEventListener("click", () => {
+            if (existing) return;
+            input.value = choice;
+            const slot = document.getElementById("blankPreview");
+            if (slot) slot.textContent = choice;
+            chips.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+            chip.classList.add("selected");
+          });
+          chips.appendChild(chip);
+        });
+        wrap.appendChild(chips);
+        answerArea.appendChild(wrap);
+
+        if (existing) {
+          showFeedback(existing.isCorrect, q.answer, q.explanation);
+        }
+      }
+
+      // Navigation state
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === filteredQuestions.length - 1;
+      renderMap();
+    }
+
+    function applyFilter(filter) {
+      currentFilter = filter;
+      filteredQuestions = filter === "all"
+        ? [...QUESTIONS]
+        : QUESTIONS.filter(q => q.type === filter);
+      currentIndex = 0;
+      resultsCard.classList.remove("show");
+      quizSection.style.display = "block";
+      mapCard.style.display = "block";
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderQuestion();
+    }
+
+    function showResults() {
+      const total = QUESTIONS.length;
+      const correct = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const pct = Math.round((correct / total) * 100);
+
+      finalPercent.textContent = `${pct}%`;
+      finalFraction.textContent = `${correct} / ${total}`;
+
+      if (pct >= 90) {
+        resultHeading.textContent = "ممتاز جداً! أداء رائع 🌟";
+        resultMessage.textContent = "أتقنت مفاهيم Chapter 4 (SDLC) بدرجة عالية جداً. استمر على هذا المستوى المميز!";
+      } else if (pct >= 75) {
+        resultHeading.textContent = "جيد جداً! عمل ممتاز 👏";
+        resultMessage.textContent = "لديك فهم قوي لدورة حياة تطوير النظم. راجع الأسئلة الخاطئة بالأسفل لتصل للدرجة الكاملة.";
+      } else if (pct >= 50) {
+        resultHeading.textContent = "جيد، تحتاج لمراجعة بسيطة 💪";
+        resultMessage.textContent = "أحسنت المحاولة! ركّز على الفروق بين Waterfall و Agile و Spiral وأنواع الاختبارات والجدوى.";
+      } else {
+        resultHeading.textContent = "لا تيأس، جرّب المراجعة وإعادة الاختبار 📚";
+        resultMessage.textContent = "راجع ملخص الفصل ثم أعد الاختبار، وستتحسن نتيجتك بشكل واضح في المرة القادمة.";
+      }
+
+      // Build wrong / unanswered review
+      const wrongOrSkipped = QUESTIONS.filter(q => !userAnswers[q.id] || !userAnswers[q.id].isCorrect);
+      wrongReview.innerHTML = `<h3 style="margin-bottom:0.85rem; color: var(--header);">مراجعة الأسئلة الخاطئة أو غير المجاب عنها (${wrongOrSkipped.length})</h3>`;
+
+      if (wrongOrSkipped.length === 0) {
+        wrongReview.innerHTML += `<p style="color: var(--correct-text); font-weight: 700;">ما شاء الله! أجبت على جميع الأسئلة الـ 50 بشكل صحيح 🎉</p>`;
+      } else {
+        wrongOrSkipped.forEach(q => {
+          const ua = userAnswers[q.id];
+          let userText = "لم تتم الإجابة";
+          let correctText = "";
+          if (q.type === "mcq") {
+            if (ua) userText = q.options[ua.selected];
+            correctText = q.options[q.answer];
+          } else if (q.type === "tf") {
+            if (ua) userText = ua.selected ? "صح (True)" : "خطأ (False)";
+            correctText = q.answer ? "صح (True)" : "خطأ (False)";
+          } else {
+            if (ua) userText = ua.selected;
+            correctText = q.answer;
+          }
+
+          const item = document.createElement("div");
+          item.className = "review-item";
+          item.innerHTML = `
+            <h4>سؤال #${q.id}: ${q.question}</h4>
+            <p style="color: var(--wrong-text);"><strong>إجابتك:</strong> ${userText}</p>
+            <p style="color: var(--correct-text);"><strong>الإجابة الصحيحة:</strong> ${correctText}</p>
+            <p style="color: var(--muted);"><strong>الشرح:</strong> ${q.explanation}</p>
+          `;
+          wrongReview.appendChild(item);
+        });
+      }
+
+      quizSection.style.display = "none";
+      mapCard.style.display = "none";
+      resultsCard.classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Events
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener("click", showResults);
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      updateHeaderStats();
+      applyFilter("all");
+    });
+
+    document.getElementById("backToQuizBtn").addEventListener("click", () => {
+      resultsCard.classList.remove("show");
+      quizSection.style.display = "block";
+      mapCard.style.display = "block";
+      renderQuestion();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Init
+    updateHeaderStats();
+    renderQuestion();
+  </script>
+</body>
+</html>
