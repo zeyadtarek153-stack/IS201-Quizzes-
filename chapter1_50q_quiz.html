@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 1: Information Systems Principles - 50-Question Interactive Quiz</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #fffdf8;
+    --ink: #25221d;
+    --muted: #675f54;
+    --accent: #3b5249;
+    --accent-soft: #e6ede9;
+    --ok: #1f7a4c;
+    --ok-bg: #e7f6ee;
+    --bad: #b42318;
+    --bad-bg: #fef3f2;
+    --border: #dfd8cb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 24px auto 70px; padding: 0 16px; }
+  header { position: sticky; top: 10px; z-index: 20; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(37,34,29,0.06); }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .top-nav a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 14px; }
+  h1 { margin: 0 0 4px; font-size: 21px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .pill { background: var(--accent-soft); color: var(--accent); padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .filter-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-weight: 600; cursor: pointer; font-size: 13px; }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .q-type { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 8px; background: #efeae0; color: #4d463c; }
+  .q-text { font-size: 16px; font-weight: 600; direction: ltr; text-align: left; margin: 0 0 14px; }
+  .opts { display: grid; gap: 8px; }
+  button.opt, button.chip, button.btn { font-family: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border); transition: 0.15s ease; }
+  button.opt { text-align: left; direction: ltr; padding: 11px 14px; background: #fff; color: var(--ink); font-size: 15px; }
+  button.opt:hover { border-color: var(--accent); background: #faf8f4; }
+  button.opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  button.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; direction: ltr; }
+  button.chip { padding: 6px 12px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button.btn { padding: 7px 13px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
+  button.btn.secondary { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .fb { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px; display: none; }
+  .fb.ok { display: block; background: var(--ok-bg); color: var(--ok); }
+  .fb.bad { display: block; background: var(--bad-bg); color: var(--bad); }
+  .hint { margin-top: 8px; font-size: 13px; color: var(--muted); display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-nav">
+      <a href="index.html">← العودة إلى فهرس الاختبارات</a>
+      <span>IS201 • Chapter 1 (50 Questions)</span>
+    </div>
+    <h1>الشابتر الأول: مبادئ نظم المعلومات (50 سؤالاً)</h1>
+    <p class="sub">24 MCQ • 12 True/False • 8 Complete (Word Bank) • 6 Short Essay (Key-Idea Chips)</p>
+    <div class="stats">
+      <span class="pill" id="scorePill">النتيجة: 0 / 50</span>
+      <span class="pill" id="answeredPill">تمت الإجابة: 0 / 50</span>
+      <span class="pill" id="accPill">الدقة: 0%</span>
+      <button class="btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">الكل (50)</button>
+      <button class="filter-btn" data-filter="mcq" onclick="setFilter('mcq', this)">MCQ (24)</button>
+      <button class="filter-btn" data-filter="tf" onclick="setFilter('tf', this)">True/False (12)</button>
+      <button class="filter-btn" data-filter="complete" onclick="setFilter('complete', this)">Complete (8)</button>
+      <button class="filter-btn" data-filter="essay" onclick="setFilter('essay', this)">Essay (6)</button>
+    </div>
+  </header>
+  <main id="quizContainer"></main>
+</div>
+<script>
+const QUESTIONS = [{"type": "mcq", "q": "What are the four core functions of an Information System (IS)?", "options": ["Collect, process, store, and distribute information", "Compile, encrypt, backup, and delete data", "Scan, print, render, and compress files", "Mine, forecast, visualize, and trade"], "ans": 0, "hint": "الكلمات الأساسية: Collect - Process - Store - Distribute.", "exp": "An IS collects, processes, stores, and distributes information to support decision-making, coordination, and control."}, {"type": "mcq", "q": "Which sequence correctly orders data refinement?", "options": ["Knowledge → Information → Data", "Data → Information → Knowledge", "Information → Data → Knowledge", "Data → Knowledge → Information"], "ans": 1, "hint": "البيانات الخام تتحول لمعلومات ثم لفهم/معرفة.", "exp": "Data (raw facts) → Information (processed data with meaning) → Knowledge (understanding)."}, {"type": "mcq", "q": "In the chapter example, what represents raw Data?", "options": ["Student eligible for a scholarship", "Grades of a student in 3 courses", "Numbers like 92, 88, 100", "Monthly dean report"], "ans": 2, "hint": "أرقام خام بدون سياق.", "exp": "Raw facts or figures such as 92, 88, 100 are data."}, {"type": "mcq", "q": "Which of the following is an Operations Support System (OSS)?", "options": ["EIS", "DSS", "TPS", "BI Dashboard"], "ans": 2, "hint": "يعالج المعاملات اليومية.", "exp": "Transaction Processing Systems (TPS) are OSS."}, {"type": "mcq", "q": "Which OSS system monitors and controls industrial processes?", "options": ["TPS", "PCS", "ECS", "MIS"], "ans": 1, "hint": "مراقبة خطوط الإنتاج والمصافي.", "exp": "Process Control Systems (PCS) monitor and control industrial operations."}, {"type": "mcq", "q": "Which OSS system supports communication and collaboration among employees?", "options": ["ECS", "PCS", "DSS", "EIS"], "ans": 0, "hint": "Email, Chat, Video Conferencing.", "exp": "Enterprise Collaboration Systems (ECS) support team communication."}, {"type": "mcq", "q": "Which MSS system provides regular, scheduled reports to managers?", "options": ["TPS", "MIS", "PCS", "ECS"], "ans": 1, "hint": "تقارير منتظمة.", "exp": "Management Information Systems (MIS) produce regular reports."}, {"type": "mcq", "q": "Which MSS system focuses on interactive 'what-if' decision analysis?", "options": ["MIS", "DSS", "EIS", "TPS"], "ans": 1, "hint": "دراسة البدائل والاحتمالات.", "exp": "Decision Support Systems (DSS) support interactive analysis."}, {"type": "mcq", "q": "Which MSS system delivers concise, critical information for senior executives?", "options": ["TPS", "PCS", "EIS", "ECS"], "ans": 2, "hint": "الإدارة العليا والقرارات الاستراتيجية.", "exp": "Executive Information Systems (EIS) serve senior executives."}, {"type": "mcq", "q": "How does Batch Processing differ from Real-Time Processing?", "options": ["Batch processes immediately", "Real-Time processes immediately after each transaction", "Batch requires no storage", "Real-Time cannot use POS systems"], "ans": 1, "hint": "مؤجل مقابل فوري.", "exp": "Batch collects data and processes it later; Real-Time processes immediately."}, {"type": "mcq", "q": "Which system classification provides specialized expert advice such as fault diagnosis?", "options": ["Expert Systems", "TPS", "ECS", "Batch Systems"], "ans": 0, "hint": "نصيحة أو خبرة متخصصة.", "exp": "Expert Systems provide domain-specific advice."}, {"type": "mcq", "q": "What is the primary goal of Knowledge Management Systems (KMS)?", "options": ["Replace hardware", "Create, organize, and share organizational knowledge", "Encrypt network cables", "Print invoices"], "ans": 1, "hint": "مشاركة وتنظيم المعرفة.", "exp": "KMS supports creating, organizing, and sharing knowledge."}, {"type": "mcq", "q": "Which system helps an organization achieve competitive advantage?", "options": ["Strategic Information System", "PCS", "Batch Queue", "Dumb Terminal"], "ans": 0, "hint": "ميزة تنافسية.", "exp": "Strategic Information Systems help organizations outperform competitors."}, {"type": "mcq", "q": "Which systems support departments like accounting, marketing, and finance?", "options": ["Functional Business Systems", "PCS", "Real-Time Kiosks", "Compilers"], "ans": 0, "hint": "أقسام ووظائف الأعمال.", "exp": "Functional Business Systems serve specific business functions."}, {"type": "mcq", "q": "Which list correctly names the five basic resources/components of an IS in the chapter?", "options": ["People, Hardware, Software, Data, Networks", "CPU, RAM, SSD, GPU, BIOS", "Input, Output, Feedback, Control, Storage", "HTML, CSS, SQL, Python, Git"], "ans": 0, "hint": "الموارد الخمسة الأساسية.", "exp": "The chapter defines the five basic resources as People, Hardware, Software, Data, and Networks."}, {"type": "mcq", "q": "Who are 'End Users' among People resources?", "options": ["People who develop and operate IS", "People who use the information system", "Database administrators only", "Cable installers"], "ans": 1, "hint": "المستخدمون النهائيون.", "exp": "End Users use the IS; IS Specialists develop and operate it."}, {"type": "mcq", "q": "What is the key difference between a Database and a Knowledge Base?", "options": ["No difference", "Database holds organized data; Knowledge Base holds facts, rules, and expertise", "Database is only for images", "Knowledge Base cannot be queried"], "ans": 1, "hint": "بيانات منظمة مقابل قواعد وخبرات.", "exp": "Databases store organized data; knowledge bases store knowledge, facts, and rules."}, {"type": "mcq", "q": "Which system function evaluates and monitors feedback to keep goals on track?", "options": ["Input", "Output", "Control", "Storage"], "ans": 2, "hint": "متابعة وتصحيح الأداء.", "exp": "Control monitors and evaluates feedback."}, {"type": "mcq", "q": "How does Storage differ from Processing in IS activities?", "options": ["Storage transforms data into reports", "Storage keeps data for future use; Processing converts data into information", "Processing deletes old records", "Storage is only RAM"], "ans": 1, "hint": "حفظ للمستقبل مقابل تحويل.", "exp": "Storage retains data for later use; Processing transforms data into meaningful information."}, {"type": "mcq", "q": "Which modern trend hosts data and applications on remote servers over the Internet?", "options": ["Cloud Computing", "Batch Cards", "Mainframe Tape", "CRT Monitors"], "ans": 0, "hint": "سيرفرات عن بُعد.", "exp": "Cloud Computing hosts data and applications remotely."}, {"type": "mcq", "q": "Which modern trend enables non-programmers to build applications easily?", "options": ["No-code / Low-code Platforms", "Assembly Compilers", "Subnet Masks", "RAID Arrays"], "ans": 0, "hint": "تطوير بدون برمجة معقدة.", "exp": "No-code / Low-code platforms simplify app creation."}, {"type": "mcq", "q": "In the FreshMart case study, how many branches did the supermarket chain have?", "options": ["5 branches", "15 branches", "25 branches", "50 branches"], "ans": 2, "hint": "الرقم المذكور في الحالة.", "exp": "FreshMart operated 25 branches."}, {"type": "mcq", "q": "In FreshMart, which system classifies POS sales processing?", "options": ["TPS", "EIS", "KMS", "PCS"], "ans": 0, "hint": "تسجيل معاملات البيع.", "exp": "POS sales recording is a Transaction Processing System (TPS)."}, {"type": "mcq", "q": "Which metric was reported in the FreshMart case study?", "options": ["30% reduction in inventory waste", "90% drop in salaries", "50% fewer customers", "0% tax"], "ans": 0, "hint": "نسبة تقليل هدر المخزون.", "exp": "FreshMart reported a 30% reduction in inventory waste and 15% higher customer satisfaction."}, {"type": "tf", "q": "An Information System only stores data and does not support coordination or control.", "ans": false, "hint": "النظام يدعم القرار والتنسيق والتحكم.", "exp": "False. An IS collects, processes, stores, and distributes information to support decision-making, coordination, and control."}, {"type": "tf", "q": "Knowledge is understanding gained from information.", "ans": true, "hint": "فهم واستنتاج من المعلومات.", "exp": "True."}, {"type": "tf", "q": "ATM networks and POS terminals are common examples of TPS.", "ans": true, "hint": "معاملات يومية.", "exp": "True."}, {"type": "tf", "q": "Batch processing updates cashier inventory immediately after every single scan.", "ans": false, "hint": "التحديث الفوري هو Real-Time.", "exp": "False. Real-Time processes immediately; Batch processes periodically."}, {"type": "tf", "q": "Feedback and Control are identical functions in system concepts.", "ans": false, "hint": "Feedback معلومات، Control متابعة وتصحيح.", "exp": "False. Feedback is data about performance; Control monitors and acts on it."}, {"type": "tf", "q": "IS Specialists are people who develop and operate information systems.", "ans": true, "hint": "متخصصو نظم المعلومات.", "exp": "True."}, {"type": "tf", "q": "Big Data refers to analyzing massive volumes of data.", "ans": true, "hint": "بيانات ضخمة.", "exp": "True."}, {"type": "tf", "q": "Internet of Things (IoT) prevents physical devices from connecting to networks.", "ans": false, "hint": "IoT يربط الأجهزة بالشبكات.", "exp": "False. IoT connects physical devices to networks to collect and share data."}, {"type": "tf", "q": "Cybersecurity protects systems and data from unauthorized access.", "ans": true, "hint": "حماية الأنظمة والبيانات.", "exp": "True."}, {"type": "tf", "q": "In FreshMart, daily sales numbers are an example of Knowledge rather than Data.", "ans": false, "hint": "أرقام المبيعات اليومية هي Data.", "exp": "False. Daily sales numbers are Data; weekly reports are Information; restock decisions are Knowledge."}, {"type": "tf", "q": "Mobile Technologies enable accessing systems and data anytime and anywhere.", "ans": true, "hint": "وصول متنقل.", "exp": "True."}, {"type": "tf", "q": "Staff resistance to change is listed as a challenge in the FreshMart case study.", "ans": true, "hint": "تحديات التحول الرقمي.", "exp": "True."}, {"type": "complete", "q": "_____ are raw facts or figures before organization or meaning.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "Data", "hint": "بيانات خام.", "exp": "Data consists of raw facts or figures."}, {"type": "complete", "q": "_____ is data about system performance returned to the system.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "Feedback", "hint": "معلومات عن الأداء.", "exp": "Feedback provides performance data."}, {"type": "complete", "q": "_____ is monitoring and evaluating feedback to ensure objectives are met.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "Control", "hint": "ضبط ومراقبة.", "exp": "Control monitors and evaluates feedback."}, {"type": "complete", "q": "In MSS, _____ provides interactive support for analyzing alternatives.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "DSS", "hint": "دعم القرار التفاعلي.", "exp": "Decision Support Systems (DSS) support what-if analysis."}, {"type": "complete", "q": "_____ systems support creating, organizing, and sharing business knowledge.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "KMS", "hint": "إدارة المعرفة.", "exp": "Knowledge Management Systems (KMS)."}, {"type": "complete", "q": "_____ automates decisions, predictions, and personalization in modern IS.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "AI & ML", "hint": "الذكاء الاصطناعي وتعلم الآلة.", "exp": "AI & ML automate predictions and personalization."}, {"type": "complete", "q": "In FreshMart, _____ manages customer relationships and feedback.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "CRM", "hint": "إدارة علاقات العملاء.", "exp": "CRM manages customer relationships."}, {"type": "complete", "q": "In FreshMart, _____ represents the integrated inventory system.", "bank": ["Data", "Feedback", "CRM", "KMS", "ERP", "AI & ML", "Control", "DSS"], "ans": "ERP", "hint": "تخطيط موارد المؤسسة.", "exp": "ERP supports integrated inventory/resource management."}, {"type": "essay", "q": "Define an Information System and list its four core functions.", "chips": ["Collect", "Process", "Store", "Distribute", "Support decisions"], "ans": "An IS is a set of interrelated components that collect, process, store, and distribute information to support decision-making, coordination, and control.", "hint": "اذكر الوظائف الأربع ودعم القرار."}, {"type": "essay", "q": "Compare Data, Information, and Knowledge with a brief example.", "chips": ["Raw facts (92, 88)", "Processed with meaning", "Understanding/action"], "ans": "Data are raw facts (e.g., 92, 88, 100); Information is processed data with meaning (e.g., course grades); Knowledge is understanding gained from information (e.g., scholarship eligibility).", "hint": "تدرج الفهم من الخام إلى القرار."}, {"type": "essay", "q": "Contrast OSS and MSS and give one example of each.", "chips": ["OSS: daily operations (TPS)", "MSS: managerial decisions (MIS/DSS)"], "ans": "OSS handles daily operations and transactions (e.g., TPS/POS), while MSS supports management reporting, analysis, and decisions (e.g., MIS, DSS, EIS).", "hint": "تشغيل يومي مقابل تقارير وتحليل إداري."}, {"type": "essay", "q": "Explain the difference between Batch Processing and Real-Time Processing.", "chips": ["Batch: periodic/later", "Real-Time: immediate"], "ans": "Batch processing collects data and processes it periodically later, whereas real-time processing updates data immediately when a transaction occurs.", "hint": "مؤجل مقابل فوري."}, {"type": "essay", "q": "Differentiate between Feedback and Control in system concepts.", "chips": ["Feedback: performance data", "Control: monitor & correct"], "ans": "Feedback is data about system performance, while Control is monitoring and evaluating that feedback to correct or guide the system.", "hint": "معلومة مقابل إجراء ضبط."}, {"type": "essay", "q": "Summarize how FreshMart transformed data into knowledge and list two benefits/challenges.", "chips": ["Data: daily sales", "Info: weekly reports", "Knowledge: restock", "Benefits/Challenges"], "ans": "Daily sales (data) became weekly reports (information) and restock/promotion decisions (knowledge). Benefits include better stock control and customer service; challenges include staff resistance and cost/integration.", "hint": "حالة FreshMart الكاملة."}];
+let score = 0;
+let currentFilter = "all";
+const answered = new Set();
+
+function setFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function render() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const typeLabel = {mcq:"MCQ", tf:"True / False", complete:"Complete", essay:"Short Essay"};
+
+  QUESTIONS.forEach((item, idx) => {
+    if (currentFilter !== "all" && item.type !== currentFilter) return;
+    const card = document.createElement("section");
+    card.className = "q-card";
+    let bodyHtml = `<div class="q-head"><strong>سؤال ${idx+1}</strong><span class="q-type">${typeLabel[item.type]}</span></div>
+      <p class="q-text">${item.q}</p>`;
+
+    if (item.type === "mcq") {
+      bodyHtml += `<div class="opts">${item.options.map((o, i) => `<button class="opt" onclick="checkMcq(${idx}, ${i}, this)">${o}</button>`).join("")}</div>`;
+    } else if (item.type === "tf") {
+      bodyHtml += `<div class="opts">
+        <button class="opt" onclick="checkTf(${idx}, true, this)">True</button>
+        <button class="opt" onclick="checkTf(${idx}, false, this)">False</button>
+      </div>`;
+    } else if (item.type === "complete") {
+      bodyHtml += `<div class="bank">${item.bank.map(w => `<button class="chip" data-word="${encodeURIComponent(w)}" onclick="checkComplete(${idx}, decodeURIComponent(this.dataset.word), this)">${w}</button>`).join("")}</div>`;
+    } else if (item.type === "essay") {
+      bodyHtml += `<div class="bank">${item.chips.map(c => `<button class="chip" onclick="revealEssay(${idx})">${c}</button>`).join("")}</div>
+        <div class="actions"><button class="btn" onclick="revealEssay(${idx})">إظهار الإجابة النموذجية</button></div>`;
+    }
+
+    bodyHtml += `<div class="actions"><button class="btn secondary" onclick="toggleHint(${idx})">تلميح</button></div>
+      <div class="hint" id="hint-${idx}">${item.hint}</div>
+      <div class="fb" id="fb-${idx}"></div>`;
+    card.innerHTML = bodyHtml;
+    container.appendChild(card);
+  });
+  updateStats();
+}
+
+function markOnce(idx, isCorrect, msg) {
+  const fb = document.getElementById(`fb-${idx}`);
+  fb.className = `fb ${isCorrect ? "ok" : "bad"}`;
+  fb.textContent = `${isCorrect ? "إجابة صحيحة! " : "إجابة غير صحيحة. "}${msg}`;
+  if (!answered.has(idx)) {
+    answered.add(idx);
+    if (isCorrect) score++;
+    updateStats();
+  }
+}
+
+function checkMcq(idx, chosen, btn) {
+  const item = QUESTIONS[idx];
+  const buttons = btn.parentElement.querySelectorAll("button.opt");
+  buttons.forEach((b, i) => {
+    b.classList.remove("correct", "wrong");
+    if (i === item.ans) b.classList.add("correct");
+    else if (i === chosen) b.classList.add("wrong");
+  });
+  markOnce(idx, chosen === item.ans, item.exp);
+}
+
+function checkTf(idx, chosen, btn) {
+  const item = QUESTIONS[idx];
+  const buttons = btn.parentElement.querySelectorAll("button.opt");
+  buttons.forEach(b => b.classList.remove("correct", "wrong"));
+  btn.classList.add(chosen === item.ans ? "correct" : "wrong");
+  markOnce(idx, chosen === item.ans, item.exp);
+}
+
+function checkComplete(idx, word, btn) {
+  const item = QUESTIONS[idx];
+  const ok = word === item.ans;
+  btn.style.background = ok ? "var(--ok-bg)" : "var(--bad-bg)";
+  btn.style.color = ok ? "var(--ok)" : "var(--bad)";
+  markOnce(idx, ok, `الإجابة: ${item.ans} — ${item.exp}`);
+}
+
+function revealEssay(idx) {
+  const item = QUESTIONS[idx];
+  const fb = document.getElementById(`fb-${idx}`);
+  fb.className = "fb ok";
+  fb.textContent = `النموذج: ${item.ans}`;
+  if (!answered.has(idx)) {
+    answered.add(idx);
+    score++;
+    updateStats();
+  }
+}
+
+function toggleHint(idx) {
+  const el = document.getElementById(`hint-${idx}`);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function updateStats() {
+  document.getElementById("scorePill").textContent = `النتيجة: ${score} / ${QUESTIONS.length}`;
+  document.getElementById("answeredPill").textContent = `تمت الإجابة: ${answered.size} / ${QUESTIONS.length}`;
+  const acc = answered.size ? Math.round((score / answered.size) * 100) : 0;
+  document.getElementById("accPill").textContent = `الدقة: ${acc}%`;
+}
+
+function resetQuiz() {
+  score = 0;
+  answered.clear();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 2: Data, Databases, and Business Intelligence - 50-Question Interactive Quiz</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #fffdf8;
+    --ink: #25221d;
+    --muted: #675f54;
+    --accent: #3b5249;
+    --accent-soft: #e6ede9;
+    --ok: #1f7a4c;
+    --ok-bg: #e7f6ee;
+    --bad: #b42318;
+    --bad-bg: #fef3f2;
+    --border: #dfd8cb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 24px auto 70px; padding: 0 16px; }
+  header { position: sticky; top: 10px; z-index: 20; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(37,34,29,0.06); }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .top-nav a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 14px; }
+  h1 { margin: 0 0 4px; font-size: 21px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .pill { background: var(--accent-soft); color: var(--accent); padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .filter-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-weight: 600; cursor: pointer; font-size: 13px; }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .q-type { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 8px; background: #efeae0; color: #4d463c; }
+  .q-text { font-size: 16px; font-weight: 600; direction: ltr; text-align: left; margin: 0 0 14px; }
+  .opts { display: grid; gap: 8px; }
+  button.opt, button.chip, button.btn { font-family: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border); transition: 0.15s ease; }
+  button.opt { text-align: left; direction: ltr; padding: 11px 14px; background: #fff; color: var(--ink); font-size: 15px; }
+  button.opt:hover { border-color: var(--accent); background: #faf8f4; }
+  button.opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  button.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; direction: ltr; }
+  button.chip { padding: 6px 12px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button.btn { padding: 7px 13px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
+  button.btn.secondary { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .fb { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px; display: none; }
+  .fb.ok { display: block; background: var(--ok-bg); color: var(--ok); }
+  .fb.bad { display: block; background: var(--bad-bg); color: var(--bad); }
+  .hint { margin-top: 8px; font-size: 13px; color: var(--muted); display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-nav">
+      <a href="index.html">← العودة إلى فهرس الاختبارات</a>
+      <span>IS201 • Chapter 2 (50 Questions)</span>
+    </div>
+    <h1>الشابتر الثاني: البيانات وقواعد البيانات وذكاء الأعمال (50 سؤالاً)</h1>
+    <p class="sub">24 MCQ • 12 True/False • 8 Complete (Word Bank) • 6 Short Essay (Key-Idea Chips)</p>
+    <div class="stats">
+      <span class="pill" id="scorePill">النتيجة: 0 / 50</span>
+      <span class="pill" id="answeredPill">تمت الإجابة: 0 / 50</span>
+      <span class="pill" id="accPill">الدقة: 0%</span>
+      <button class="btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">الكل (50)</button>
+      <button class="filter-btn" data-filter="mcq" onclick="setFilter('mcq', this)">MCQ (24)</button>
+      <button class="filter-btn" data-filter="tf" onclick="setFilter('tf', this)">True/False (12)</button>
+      <button class="filter-btn" data-filter="complete" onclick="setFilter('complete', this)">Complete (8)</button>
+      <button class="filter-btn" data-filter="essay" onclick="setFilter('essay', this)">Essay (6)</button>
+    </div>
+  </header>
+  <main id="quizContainer"></main>
+</div>
+<script>
+const QUESTIONS = [{"type": "mcq", "q": "What is the correct data organization hierarchy from smallest to largest?", "options": ["Field → Character → Record → File → Database", "Character → Field → Record → File/Table → Database", "Record → Field → Character → Database → File", "Table → Database → Record → Field → Character"], "ans": 1, "hint": "حرف ثم حقل ثم سجل ثم جدول ثم قاعدة بيانات.", "exp": "Character → Field → Record → File/Table → Database."}, {"type": "mcq", "q": "What is the main difference between a Database and a DBMS?", "options": ["No difference", "Database is the organized data; DBMS is the software that manages it", "DBMS only stores images", "Database replaces hardware"], "ans": 1, "hint": "البيانات نفسها مقابل البرنامج المدير.", "exp": "A database holds related data; a DBMS defines, creates, maintains, and controls access to it."}, {"type": "mcq", "q": "Which database structure organizes records in a tree with a root and one-to-many links?", "options": ["Network", "Hierarchical", "Relational", "Object-Oriented"], "ans": 1, "hint": "شكل شجرة.", "exp": "Hierarchical databases use a tree structure (e.g., IBM IMS)."}, {"type": "mcq", "q": "Which database structure supports complex many-to-many relationships across multiple paths?", "options": ["Hierarchical", "Network", "Relational", "Flat-file"], "ans": 1, "hint": "علاقات متعددة.", "exp": "Network structures allow multiple paths and many-to-many links."}, {"type": "mcq", "q": "In the Relational Model, what do rows and columns correspond to?", "options": ["Fields and records", "Records and fields", "Schemas and cubes", "Nodes and links"], "ans": 1, "hint": "Row = Record, Column = Field.", "exp": "Each row is a record and each column is a field."}, {"type": "mcq", "q": "Which database model represents data as a Data Cube with dimensions?", "options": ["Hierarchical", "Multidimensional", "Network", "Indexed"], "ans": 1, "hint": "أبعاد متعددة.", "exp": "Multidimensional models organize data into dimensions."}, {"type": "mcq", "q": "Which model stores both data (attributes) and operations together as objects?", "options": ["Relational", "Object-Oriented", "Hierarchical", "Batch"], "ans": 1, "hint": "كائنات وعمليات.", "exp": "Object-oriented databases encapsulate data and operations."}, {"type": "mcq", "q": "Which step comes immediately after Conceptual Design in database development?", "options": ["Data Planning", "Requirements Specification", "Logical Design", "Physical Design"], "ans": 2, "hint": "ترتيب الخطوات الخمس.", "exp": "Data Planning → Requirements Specification → Conceptual Design → Logical Design → Physical Design."}, {"type": "mcq", "q": "Which design phase defines schemas, tables, keys, and relationships?", "options": ["Logical Design", "Physical Design", "Data Planning", "Deployment"], "ans": 0, "hint": "الشكل المنطقي العام.", "exp": "Logical design defines schemas, tables, and keys."}, {"type": "mcq", "q": "Which attribute type can be divided into smaller parts, such as Name (First, Middle, Last)?", "options": ["Simple", "Composite", "Derived", "Key"], "ans": 1, "hint": "صفة مركبة.", "exp": "Composite attributes split into sub-parts."}, {"type": "mcq", "q": "Which attribute is calculated from other values, such as Age from Birthdate?", "options": ["Multi-valued", "Derived", "Simple", "Foreign"], "ans": 1, "hint": "صفة مشتقة.", "exp": "Derived attributes are computed from other attributes."}, {"type": "mcq", "q": "Which key uniquely identifies each record in a table?", "options": ["Foreign Key", "Primary Key", "Composite Key", "Secondary Key"], "ans": 1, "hint": "يميز السجل.", "exp": "Primary Key uniquely identifies a record."}, {"type": "mcq", "q": "Which key in one table references the Primary Key of another table?", "options": ["Foreign Key", "Composite Key", "Candidate Key", "Natural Key"], "ans": 0, "hint": "يربط الجداول.", "exp": "Foreign Key links tables together."}, {"type": "mcq", "q": "Which relationship occurs when an entity participates with itself (e.g., employee supervises employee)?", "options": ["Ternary", "Recursive", "Binary", "Optional"], "ans": 1, "hint": "علاقة ذاتية.", "exp": "Recursive relationships link an entity type to itself."}, {"type": "mcq", "q": "In ERD notation, what does a double rectangle represent?", "options": ["Relationship", "Weak Entity", "Derived Attribute", "Key Attribute"], "ans": 1, "hint": "كيان ضعيف.", "exp": "Double rectangles represent weak entities."}, {"type": "mcq", "q": "In ERD notation, what does a dashed oval represent?", "options": ["Multi-valued attribute", "Derived attribute", "Weak entity", "Identifying relationship"], "ans": 1, "hint": "صفة مشتقة.", "exp": "Dashed ovals represent derived attributes."}, {"type": "mcq", "q": "In the Company Case Study, which attribute belongs to the relationship between Employee and Project?", "options": ["Salary", "Number of Hours per Week", "Branch Location", "Passport No."], "ans": 1, "hint": "صفة للعلاقة نفسها.", "exp": "Number of Hours per Week is a relationship attribute."}, {"type": "mcq", "q": "Which distributed update method detects changes and synchronizes copies automatically?", "options": ["Duplication", "Replication", "Normalization", "Indexing"], "ans": 1, "hint": "تحديث النسخ المتماثلة.", "exp": "Replication detects changes and keeps replicas synchronized."}, {"type": "mcq", "q": "Which Data Warehouse characteristic means data is stable and not altered per transaction?", "options": ["Subject-Oriented", "Integrated", "Nonvolatile", "Time-Variant"], "ans": 2, "hint": "مستقرة بعد التحميل.", "exp": "Nonvolatile data remains stable after loading."}, {"type": "mcq", "q": "Which OLTP characteristic is standard?", "options": ["Star schema cubes", "Normalized tables with fast frequent transactions", "Historical-only batch cubes", "No concurrency"], "ans": 1, "hint": "معاملات تشغيلية سريعة.", "exp": "OLTP uses normalized structures for fast, frequent transactions."}, {"type": "mcq", "q": "Which OLAP operation selects a single value from one dimension (e.g., October sales)?", "options": ["Slice", "Dice", "Drill-down", "Pivot"], "ans": 0, "hint": "شريحة واحدة.", "exp": "Slice filters a cube to a single value on one dimension."}, {"type": "mcq", "q": "Which OLAP operation summarizes detailed data into higher levels (e.g., Day → Month → Year)?", "options": ["Drill-down", "Roll-up", "Slice", "Dice"], "ans": 1, "hint": "تجميع وتلخيص.", "exp": "Roll-up aggregates data to coarser levels."}, {"type": "mcq", "q": "Which SQL command is used to retrieve data from tables?", "options": ["INSERT", "UPDATE", "SELECT", "DROP"], "ans": 2, "hint": "استعلام وعرض البيانات.", "exp": "SELECT queries and retrieves data."}, {"type": "mcq", "q": "Which subset of a Data Warehouse targets a specific department or subject?", "options": ["Data Mart", "TPS", "NIC", "Subschema"], "ans": 0, "hint": "مستودع متخصص.", "exp": "A Data Mart is a focused subset of a Data Warehouse."}, {"type": "tf", "q": "A Field (Data Item) is a single piece of information such as Name or Age.", "ans": true, "hint": "حقل واحد.", "exp": "True."}, {"type": "tf", "q": "One-to-One cardinality is illustrated by Citizen and Passport.", "ans": true, "hint": "واحد لواحد.", "exp": "True."}, {"type": "tf", "q": "Cardinality and Optionality mean the exact same thing in ERD modeling.", "ans": false, "hint": "العدد مقابل الإجبارية/الاختيارية.", "exp": "False. Cardinality specifies counts; optionality specifies mandatory vs. optional participation."}, {"type": "tf", "q": "A Composite Key consists of more than one attribute.", "ans": true, "hint": "مفتاح مركب.", "exp": "True."}, {"type": "tf", "q": "In the Library Management System case study, Book and Author have a Many-to-Many relationship.", "ans": true, "hint": "كتاب ومؤلف.", "exp": "True."}, {"type": "tf", "q": "Duplication copies from a master database at scheduled intervals.", "ans": true, "hint": "نسخ من قاعدة رئيسية.", "exp": "True."}, {"type": "tf", "q": "Business Intelligence (BI) is the same as a Data Warehouse.", "ans": false, "hint": "الـ DW يخزن، وBI يحلل ويعرض.", "exp": "False. Data warehouses store integrated data; BI provides reports, dashboards, and analytics."}, {"type": "tf", "q": "Data Warehouses commonly use Star or Snowflake schemas.", "ans": true, "hint": "مخططات النجمة والندفة.", "exp": "True."}, {"type": "tf", "q": "Pivot changes the viewing orientation or dimension layout of an OLAP cube.", "ans": true, "hint": "تغيير طريقة العرض.", "exp": "True."}, {"type": "tf", "q": "Normalization aims to reduce redundancy and update anomalies.", "ans": true, "hint": "1NF, 2NF, 3NF.", "exp": "True."}, {"type": "tf", "q": "Data Integrity and Data Security are identical concepts.", "ans": false, "hint": "صحة البيانات مقابل حمايتها.", "exp": "False. Integrity is accuracy/consistency; security protects against unauthorized access."}, {"type": "tf", "q": "Durability in ACID guarantees committed changes persist.", "ans": true, "hint": "استمرارية التغييرات.", "exp": "True."}, {"type": "complete", "q": "A _____ is a logical view or subset of a database schema for a specific user or app.", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "Subschema", "hint": "جزء من المخطط.", "exp": "A subschema defines a user/application-specific portion of the schema."}, {"type": "complete", "q": "In ERD notation, a _____ uniquely identifies a record (underlined attribute).", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "PK", "hint": "Primary Key.", "exp": "PK (Primary Key) uniquely identifies each entity instance."}, {"type": "complete", "q": "The OLAP operation _____ selects a sub-cube across multiple dimension values.", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "Dice", "hint": "مجموعة قيم من أكثر من بعد.", "exp": "Dice slices across multiple dimensions."}, {"type": "complete", "q": "_____ is an alternate term mentioned in the chapter for an operational database.", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "SADB", "hint": "Subject Area Database.", "exp": "SADB is listed alongside operational/transaction databases."}, {"type": "complete", "q": "_____ automatically detects changes across distributed copies and updates them.", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "Replication", "hint": "تزامن النسخ.", "exp": "Replication synchronizes distributed replicas."}, {"type": "complete", "q": "_____ discovers useful patterns and relationships in large datasets.", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "Data Mining", "hint": "التنقيب عن البيانات.", "exp": "Data mining extracts patterns from large datasets."}, {"type": "complete", "q": "In ACID, _____ ensures a transaction executes completely or not at all.", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "Atomicity", "hint": "الكل أو لا شيء.", "exp": "Atomicity enforces all-or-nothing execution."}, {"type": "complete", "q": "In ACID, _____ prevents concurrent transactions from corrupting each other.", "bank": ["Subschema", "Dice", "Atomicity", "Isolation", "Data Mining", "PK", "Replication", "SADB"], "ans": "Isolation", "hint": "عزل المعاملات.", "exp": "Isolation separates concurrent transactions."}, {"type": "essay", "q": "Contrast traditional File Processing with the Database Approach.", "chips": ["Redundancy/inconsistency", "Central DBMS control", "Sharing & cost tradeoffs"], "ans": "File processing stores isolated files prone to duplication and anomalies; the database approach uses a DBMS for reduced redundancy, better consistency, and easier sharing, though at higher cost/complexity.", "hint": "تكرار مقابل إدارة مركزية."}, {"type": "essay", "q": "Compare Primary Key, Foreign Key, and Composite Key.", "chips": ["PK: unique row", "FK: links tables", "Composite: multiple attributes"], "ans": "A Primary Key uniquely identifies each record, a Foreign Key links to another table's PK, and a Composite Key combines multiple attributes.", "hint": "الوظيفة الأساسية لكل مفتاح."}, {"type": "essay", "q": "Explain the four classical characteristics of a Data Warehouse.", "chips": ["Subject-Oriented", "Integrated", "Nonvolatile", "Time-Variant"], "ans": "Subject-oriented (organized by topic), integrated (unified formats), nonvolatile (stable once loaded), and time-variant (historical tracking).", "hint": "الخصائص الأربع."}, {"type": "essay", "q": "Compare OLTP, Data Warehouse, and OLAP in one line each.", "chips": ["OLTP: process", "DW: store & integrate", "OLAP: analyze"], "ans": "OLTP processes daily transactions, Data Warehouses store and integrate historical data, and OLAP analyzes multidimensional cubes.", "hint": "Process / Store / Analyze."}, {"type": "essay", "q": "Differentiate Replication vs. Duplication in distributed databases.", "chips": ["Replication: sync changes", "Duplication: scheduled copy"], "ans": "Replication detects and synchronizes changes across copies (more complex), while Duplication copies from a master database at scheduled intervals.", "hint": "تزامن مستمر مقابل نسخ دوري."}, {"type": "essay", "q": "List three data quality threats and two controls to address them.", "chips": ["Duplicate/missing/inaccurate", "Validation & cleaning", "Access control & backups"], "ans": "Threats include inaccurate, duplicate, missing, inconsistent, or outdated data; controls include validation, cleaning, standardization, access control, and backups.", "hint": "مشاكل الجودة وطرق المعالجة."}];
+let score = 0;
+let currentFilter = "all";
+const answered = new Set();
+
+function setFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function render() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const typeLabel = {mcq:"MCQ", tf:"True / False", complete:"Complete", essay:"Short Essay"};
+
+  QUESTIONS.forEach((item, idx) => {
+    if (currentFilter !== "all" && item.type !== currentFilter) return;
+    const card = document.createElement("section");
+    card.className = "q-card";
+    let bodyHtml = `<div class="q-head"><strong>سؤال ${idx+1}</strong><span class="q-type">${typeLabel[item.type]}</span></div>
+      <p class="q-text">${item.q}</p>`;
+
+    if (item.type === "mcq") {
+      bodyHtml += `<div class="opts">${item.options.map((o, i) => `<button class="opt" onclick="checkMcq(${idx}, ${i}, this)">${o}</button>`).join("")}</div>`;
+    } else if (item.type === "tf") {
+      bodyHtml += `<div class="opts">
+        <button class="opt" onclick="checkTf(${idx}, true, this)">True</button>
+        <button class="opt" onclick="checkTf(${idx}, false, this)">False</button>
+      </div>`;
+    } else if (item.type === "complete") {
+      bodyHtml += `<div class="bank">${item.bank.map(w => `<button class="chip" data-word="${encodeURIComponent(w)}" onclick="checkComplete(${idx}, decodeURIComponent(this.dataset.word), this)">${w}</button>`).join("")}</div>`;
+    } else if (item.type === "essay") {
+      bodyHtml += `<div class="bank">${item.chips.map(c => `<button class="chip" onclick="revealEssay(${idx})">${c}</button>`).join("")}</div>
+        <div class="actions"><button class="btn" onclick="revealEssay(${idx})">إظهار الإجابة النموذجية</button></div>`;
+    }
+
+    bodyHtml += `<div class="actions"><button class="btn secondary" onclick="toggleHint(${idx})">تلميح</button></div>
+      <div class="hint" id="hint-${idx}">${item.hint}</div>
+      <div class="fb" id="fb-${idx}"></div>`;
+    card.innerHTML = bodyHtml;
+    container.appendChild(card);
+  });
+  updateStats();
+}
+
+function markOnce(idx, isCorrect, msg) {
+  const fb = document.getElementById(`fb-${idx}`);
+  fb.className = `fb ${isCorrect ? "ok" : "bad"}`;
+  fb.textContent = `${isCorrect ? "إجابة صحيحة! " : "إجابة غير صحيحة. "}${msg}`;
+  if (!answered.has(idx)) {
+    answered.add(idx);
+    if (isCorrect) score++;
+    updateStats();
+  }
+}
+
+function checkMcq(idx, chosen, btn) {
+  const item = QUESTIONS[idx];
+  const buttons = btn.parentElement.querySelectorAll("button.opt");
+  buttons.forEach((b, i) => {
+    b.classList.remove("correct", "wrong");
+    if (i === item.ans) b.classList.add("correct");
+    else if (i === chosen) b.classList.add("wrong");
+  });
+  markOnce(idx, chosen === item.ans, item.exp);
+}
+
+function checkTf(idx, chosen, btn) {
+  const item = QUESTIONS[idx];
+  const buttons = btn.parentElement.querySelectorAll("button.opt");
+  buttons.forEach(b => b.classList.remove("correct", "wrong"));
+  btn.classList.add(chosen === item.ans ? "correct" : "wrong");
+  markOnce(idx, chosen === item.ans, item.exp);
+}
+
+function checkComplete(idx, word, btn) {
+  const item = QUESTIONS[idx];
+  const ok = word === item.ans;
+  btn.style.background = ok ? "var(--ok-bg)" : "var(--bad-bg)";
+  btn.style.color = ok ? "var(--ok)" : "var(--bad)";
+  markOnce(idx, ok, `الإجابة: ${item.ans} — ${item.exp}`);
+}
+
+function revealEssay(idx) {
+  const item = QUESTIONS[idx];
+  const fb = document.getElementById(`fb-${idx}`);
+  fb.className = "fb ok";
+  fb.textContent = `النموذج: ${item.ans}`;
+  if (!answered.has(idx)) {
+    answered.add(idx);
+    score++;
+    updateStats();
+  }
+}
+
+function toggleHint(idx) {
+  const el = document.getElementById(`hint-${idx}`);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function updateStats() {
+  document.getElementById("scorePill").textContent = `النتيجة: ${score} / ${QUESTIONS.length}`;
+  document.getElementById("answeredPill").textContent = `تمت الإجابة: ${answered.size} / ${QUESTIONS.length}`;
+  const acc = answered.size ? Math.round((score / answered.size) * 100) : 0;
+  document.getElementById("accPill").textContent = `الدقة: ${acc}%`;
+}
+
+function resetQuiz() {
+  score = 0;
+  answered.clear();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

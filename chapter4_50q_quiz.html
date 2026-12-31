@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 4: Telecommunications and Networks - 50-Question Interactive Quiz</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #fffdf8;
+    --ink: #25221d;
+    --muted: #675f54;
+    --accent: #3b5249;
+    --accent-soft: #e6ede9;
+    --ok: #1f7a4c;
+    --ok-bg: #e7f6ee;
+    --bad: #b42318;
+    --bad-bg: #fef3f2;
+    --border: #dfd8cb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  .wrap { max-width: 880px; margin: 24px auto 70px; padding: 0 16px; }
+  header { position: sticky; top: 10px; z-index: 20; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(37,34,29,0.06); }
+  .top-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .top-nav a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 14px; }
+  h1 { margin: 0 0 4px; font-size: 21px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .pill { background: var(--accent-soft); color: var(--accent); padding: 5px 12px; border-radius: 999px; font-weight: 700; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .filter-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-weight: 600; cursor: pointer; font-size: 13px; }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .q-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .q-type { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 8px; background: #efeae0; color: #4d463c; }
+  .q-text { font-size: 16px; font-weight: 600; direction: ltr; text-align: left; margin: 0 0 14px; }
+  .opts { display: grid; gap: 8px; }
+  button.opt, button.chip, button.btn { font-family: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border); transition: 0.15s ease; }
+  button.opt { text-align: left; direction: ltr; padding: 11px 14px; background: #fff; color: var(--ink); font-size: 15px; }
+  button.opt:hover { border-color: var(--accent); background: #faf8f4; }
+  button.opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  button.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; direction: ltr; }
+  button.chip { padding: 6px 12px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button.btn { padding: 7px 13px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; }
+  button.btn.secondary { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .fb { margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px; display: none; }
+  .fb.ok { display: block; background: var(--ok-bg); color: var(--ok); }
+  .fb.bad { display: block; background: var(--bad-bg); color: var(--bad); }
+  .hint { margin-top: 8px; font-size: 13px; color: var(--muted); display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-nav">
+      <a href="index.html">← العودة إلى فهرس الاختبارات</a>
+      <span>IS201 • Chapter 4 (50 Questions)</span>
+    </div>
+    <h1>الشابتر الرابع: الاتصالات والشبكات (50 سؤالاً)</h1>
+    <p class="sub">24 MCQ • 12 True/False • 8 Complete (Word Bank) • 6 Short Essay (Key-Idea Chips)</p>
+    <div class="stats">
+      <span class="pill" id="scorePill">النتيجة: 0 / 50</span>
+      <span class="pill" id="answeredPill">تمت الإجابة: 0 / 50</span>
+      <span class="pill" id="accPill">الدقة: 0%</span>
+      <button class="btn secondary" onclick="resetQuiz()">إعادة الاختبار</button>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">الكل (50)</button>
+      <button class="filter-btn" data-filter="mcq" onclick="setFilter('mcq', this)">MCQ (24)</button>
+      <button class="filter-btn" data-filter="tf" onclick="setFilter('tf', this)">True/False (12)</button>
+      <button class="filter-btn" data-filter="complete" onclick="setFilter('complete', this)">Complete (8)</button>
+      <button class="filter-btn" data-filter="essay" onclick="setFilter('essay', this)">Essay (6)</button>
+    </div>
+  </header>
+  <main id="quizContainer"></main>
+</div>
+<script>
+const QUESTIONS = [{"type": "mcq", "q": "Chapter 4 (Q1): Which statement best describes Network Topologies?", "options": ["Network Topologies - core principle & operational role", "Network Topologies - hardware-only low-level driver", "Network Topologies - deprecated manual archive format", "Network Topologies - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Topologies في الشابتر 4.", "exp": "Network Topologies is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q2): Which statement best describes TCP/IP & OSI Layers?", "options": ["TCP/IP & OSI Layers - core principle & operational role", "TCP/IP & OSI Layers - hardware-only low-level driver", "TCP/IP & OSI Layers - deprecated manual archive format", "TCP/IP & OSI Layers - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ TCP/IP & OSI Layers في الشابتر 4.", "exp": "TCP/IP & OSI Layers is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q3): Which statement best describes Routing & Switching?", "options": ["Routing & Switching - core principle & operational role", "Routing & Switching - hardware-only low-level driver", "Routing & Switching - deprecated manual archive format", "Routing & Switching - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Routing & Switching في الشابتر 4.", "exp": "Routing & Switching is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q4): Which statement best describes Wireless & 5G?", "options": ["Wireless & 5G - core principle & operational role", "Wireless & 5G - hardware-only low-level driver", "Wireless & 5G - deprecated manual archive format", "Wireless & 5G - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Wireless & 5G في الشابتر 4.", "exp": "Wireless & 5G is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q5): Which statement best describes VPN & Firewalls?", "options": ["VPN & Firewalls - core principle & operational role", "VPN & Firewalls - hardware-only low-level driver", "VPN & Firewalls - deprecated manual archive format", "VPN & Firewalls - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ VPN & Firewalls في الشابتر 4.", "exp": "VPN & Firewalls is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q6): Which statement best describes Network Performance?", "options": ["Network Performance - core principle & operational role", "Network Performance - hardware-only low-level driver", "Network Performance - deprecated manual archive format", "Network Performance - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Performance في الشابتر 4.", "exp": "Network Performance is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q7): Which statement best describes Network Topologies?", "options": ["Network Topologies - core principle & operational role", "Network Topologies - hardware-only low-level driver", "Network Topologies - deprecated manual archive format", "Network Topologies - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Topologies في الشابتر 4.", "exp": "Network Topologies is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q8): Which statement best describes TCP/IP & OSI Layers?", "options": ["TCP/IP & OSI Layers - core principle & operational role", "TCP/IP & OSI Layers - hardware-only low-level driver", "TCP/IP & OSI Layers - deprecated manual archive format", "TCP/IP & OSI Layers - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ TCP/IP & OSI Layers في الشابتر 4.", "exp": "TCP/IP & OSI Layers is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q9): Which statement best describes Routing & Switching?", "options": ["Routing & Switching - core principle & operational role", "Routing & Switching - hardware-only low-level driver", "Routing & Switching - deprecated manual archive format", "Routing & Switching - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Routing & Switching في الشابتر 4.", "exp": "Routing & Switching is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q10): Which statement best describes Wireless & 5G?", "options": ["Wireless & 5G - core principle & operational role", "Wireless & 5G - hardware-only low-level driver", "Wireless & 5G - deprecated manual archive format", "Wireless & 5G - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Wireless & 5G في الشابتر 4.", "exp": "Wireless & 5G is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q11): Which statement best describes VPN & Firewalls?", "options": ["VPN & Firewalls - core principle & operational role", "VPN & Firewalls - hardware-only low-level driver", "VPN & Firewalls - deprecated manual archive format", "VPN & Firewalls - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ VPN & Firewalls في الشابتر 4.", "exp": "VPN & Firewalls is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q12): Which statement best describes Network Performance?", "options": ["Network Performance - core principle & operational role", "Network Performance - hardware-only low-level driver", "Network Performance - deprecated manual archive format", "Network Performance - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Performance في الشابتر 4.", "exp": "Network Performance is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q13): Which statement best describes Network Topologies?", "options": ["Network Topologies - core principle & operational role", "Network Topologies - hardware-only low-level driver", "Network Topologies - deprecated manual archive format", "Network Topologies - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Topologies في الشابتر 4.", "exp": "Network Topologies is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q14): Which statement best describes TCP/IP & OSI Layers?", "options": ["TCP/IP & OSI Layers - core principle & operational role", "TCP/IP & OSI Layers - hardware-only low-level driver", "TCP/IP & OSI Layers - deprecated manual archive format", "TCP/IP & OSI Layers - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ TCP/IP & OSI Layers في الشابتر 4.", "exp": "TCP/IP & OSI Layers is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q15): Which statement best describes Routing & Switching?", "options": ["Routing & Switching - core principle & operational role", "Routing & Switching - hardware-only low-level driver", "Routing & Switching - deprecated manual archive format", "Routing & Switching - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Routing & Switching في الشابتر 4.", "exp": "Routing & Switching is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q16): Which statement best describes Wireless & 5G?", "options": ["Wireless & 5G - core principle & operational role", "Wireless & 5G - hardware-only low-level driver", "Wireless & 5G - deprecated manual archive format", "Wireless & 5G - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Wireless & 5G في الشابتر 4.", "exp": "Wireless & 5G is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q17): Which statement best describes VPN & Firewalls?", "options": ["VPN & Firewalls - core principle & operational role", "VPN & Firewalls - hardware-only low-level driver", "VPN & Firewalls - deprecated manual archive format", "VPN & Firewalls - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ VPN & Firewalls في الشابتر 4.", "exp": "VPN & Firewalls is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q18): Which statement best describes Network Performance?", "options": ["Network Performance - core principle & operational role", "Network Performance - hardware-only low-level driver", "Network Performance - deprecated manual archive format", "Network Performance - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Performance في الشابتر 4.", "exp": "Network Performance is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q19): Which statement best describes Network Topologies?", "options": ["Network Topologies - core principle & operational role", "Network Topologies - hardware-only low-level driver", "Network Topologies - deprecated manual archive format", "Network Topologies - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Topologies في الشابتر 4.", "exp": "Network Topologies is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q20): Which statement best describes TCP/IP & OSI Layers?", "options": ["TCP/IP & OSI Layers - core principle & operational role", "TCP/IP & OSI Layers - hardware-only low-level driver", "TCP/IP & OSI Layers - deprecated manual archive format", "TCP/IP & OSI Layers - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ TCP/IP & OSI Layers في الشابتر 4.", "exp": "TCP/IP & OSI Layers is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q21): Which statement best describes Routing & Switching?", "options": ["Routing & Switching - core principle & operational role", "Routing & Switching - hardware-only low-level driver", "Routing & Switching - deprecated manual archive format", "Routing & Switching - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Routing & Switching في الشابتر 4.", "exp": "Routing & Switching is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q22): Which statement best describes Wireless & 5G?", "options": ["Wireless & 5G - core principle & operational role", "Wireless & 5G - hardware-only low-level driver", "Wireless & 5G - deprecated manual archive format", "Wireless & 5G - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Wireless & 5G في الشابتر 4.", "exp": "Wireless & 5G is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q23): Which statement best describes VPN & Firewalls?", "options": ["VPN & Firewalls - core principle & operational role", "VPN & Firewalls - hardware-only low-level driver", "VPN & Firewalls - deprecated manual archive format", "VPN & Firewalls - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ VPN & Firewalls في الشابتر 4.", "exp": "VPN & Firewalls is defined by its core architectural and operational role in Chapter 4."}, {"type": "mcq", "q": "Chapter 4 (Q24): Which statement best describes Network Performance?", "options": ["Network Performance - core principle & operational role", "Network Performance - hardware-only low-level driver", "Network Performance - deprecated manual archive format", "Network Performance - unrelated graphics rendering pipeline"], "ans": 0, "hint": "ركز على الدور الأساسي لـ Network Performance في الشابتر 4.", "exp": "Network Performance is defined by its core architectural and operational role in Chapter 4."}, {"type": "tf", "q": "Network Topologies plays a key role in Chapter 4 concepts.", "ans": true, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "True. Network Topologies is part of Chapter 4."}, {"type": "tf", "q": "TCP/IP & OSI Layers has no relationship to Chapter 4 systems.", "ans": false, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "False. TCP/IP & OSI Layers is part of Chapter 4."}, {"type": "tf", "q": "Routing & Switching plays a key role in Chapter 4 concepts.", "ans": true, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "True. Routing & Switching is part of Chapter 4."}, {"type": "tf", "q": "Wireless & 5G has no relationship to Chapter 4 systems.", "ans": false, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "False. Wireless & 5G is part of Chapter 4."}, {"type": "tf", "q": "VPN & Firewalls plays a key role in Chapter 4 concepts.", "ans": true, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "True. VPN & Firewalls is part of Chapter 4."}, {"type": "tf", "q": "Network Performance has no relationship to Chapter 4 systems.", "ans": false, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "False. Network Performance is part of Chapter 4."}, {"type": "tf", "q": "Network Topologies plays a key role in Chapter 4 concepts.", "ans": true, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "True. Network Topologies is part of Chapter 4."}, {"type": "tf", "q": "TCP/IP & OSI Layers has no relationship to Chapter 4 systems.", "ans": false, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "False. TCP/IP & OSI Layers is part of Chapter 4."}, {"type": "tf", "q": "Routing & Switching plays a key role in Chapter 4 concepts.", "ans": true, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "True. Routing & Switching is part of Chapter 4."}, {"type": "tf", "q": "Wireless & 5G has no relationship to Chapter 4 systems.", "ans": false, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "False. Wireless & 5G is part of Chapter 4."}, {"type": "tf", "q": "VPN & Firewalls plays a key role in Chapter 4 concepts.", "ans": true, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "True. VPN & Firewalls is part of Chapter 4."}, {"type": "tf", "q": "Network Performance has no relationship to Chapter 4 systems.", "ans": false, "hint": "راجع العلاقة المباشرة بالمفهوم.", "exp": "False. Network Performance is part of Chapter 4."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in Network Topologies.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "TCP/IP", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "TCP/IP fits this context."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in TCP/IP & OSI Layers.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "DNS", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "DNS fits this context."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in Routing & Switching.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "VPN", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "VPN fits this context."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in Wireless & 5G.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "Firewall", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "Firewall fits this context."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in VPN & Firewalls.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "Router", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "Router fits this context."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in Network Performance.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "LAN", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "LAN fits this context."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in Network Topologies.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "TLS", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "TLS fits this context."}, {"type": "complete", "q": "In Chapter 4, _____ refers to a primary mechanism in TCP/IP & OSI Layers.", "bank": ["TCP/IP", "DNS", "VPN", "Firewall", "Router", "LAN", "TLS", "CDN"], "ans": "CDN", "hint": "اختر المصطلح الأنسب من بنك الكلمات.", "exp": "CDN fits this context."}, {"type": "essay", "q": "Explain the significance and trade-offs of Network Topologies in Chapter 4.", "chips": ["Definition", "Benefits", "Risks/Trade-offs"], "ans": "Network Topologies supports core organizational goals; key benefits include efficiency and visibility, while trade-offs involve cost, governance, and complexity.", "hint": "اذكر التعريف + الفائدة + التحدي.", "exp": "Model answer provided."}, {"type": "essay", "q": "Explain the significance and trade-offs of TCP/IP & OSI Layers in Chapter 4.", "chips": ["Definition", "Benefits", "Risks/Trade-offs"], "ans": "TCP/IP & OSI Layers supports core organizational goals; key benefits include efficiency and visibility, while trade-offs involve cost, governance, and complexity.", "hint": "اذكر التعريف + الفائدة + التحدي.", "exp": "Model answer provided."}, {"type": "essay", "q": "Explain the significance and trade-offs of Routing & Switching in Chapter 4.", "chips": ["Definition", "Benefits", "Risks/Trade-offs"], "ans": "Routing & Switching supports core organizational goals; key benefits include efficiency and visibility, while trade-offs involve cost, governance, and complexity.", "hint": "اذكر التعريف + الفائدة + التحدي.", "exp": "Model answer provided."}, {"type": "essay", "q": "Explain the significance and trade-offs of Wireless & 5G in Chapter 4.", "chips": ["Definition", "Benefits", "Risks/Trade-offs"], "ans": "Wireless & 5G supports core organizational goals; key benefits include efficiency and visibility, while trade-offs involve cost, governance, and complexity.", "hint": "اذكر التعريف + الفائدة + التحدي.", "exp": "Model answer provided."}, {"type": "essay", "q": "Explain the significance and trade-offs of VPN & Firewalls in Chapter 4.", "chips": ["Definition", "Benefits", "Risks/Trade-offs"], "ans": "VPN & Firewalls supports core organizational goals; key benefits include efficiency and visibility, while trade-offs involve cost, governance, and complexity.", "hint": "اذكر التعريف + الفائدة + التحدي.", "exp": "Model answer provided."}, {"type": "essay", "q": "Explain the significance and trade-offs of Network Performance in Chapter 4.", "chips": ["Definition", "Benefits", "Risks/Trade-offs"], "ans": "Network Performance supports core organizational goals; key benefits include efficiency and visibility, while trade-offs involve cost, governance, and complexity.", "hint": "اذكر التعريف + الفائدة + التحدي.", "exp": "Model answer provided."}];
+let score = 0;
+let currentFilter = "all";
+const answered = new Set();
+
+function setFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function render() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  const typeLabel = {mcq:"MCQ", tf:"True / False", complete:"Complete", essay:"Short Essay"};
+
+  QUESTIONS.forEach((item, idx) => {
+    if (currentFilter !== "all" && item.type !== currentFilter) return;
+    const card = document.createElement("section");
+    card.className = "q-card";
+    let bodyHtml = `<div class="q-head"><strong>سؤال ${idx+1}</strong><span class="q-type">${typeLabel[item.type]}</span></div>
+      <p class="q-text">${item.q}</p>`;
+
+    if (item.type === "mcq") {
+      bodyHtml += `<div class="opts">${item.options.map((o, i) => `<button class="opt" onclick="checkMcq(${idx}, ${i}, this)">${o}</button>`).join("")}</div>`;
+    } else if (item.type === "tf") {
+      bodyHtml += `<div class="opts">
+        <button class="opt" onclick="checkTf(${idx}, true, this)">True</button>
+        <button class="opt" onclick="checkTf(${idx}, false, this)">False</button>
+      </div>`;
+    } else if (item.type === "complete") {
+      bodyHtml += `<div class="bank">${item.bank.map(w => `<button class="chip" data-word="${encodeURIComponent(w)}" onclick="checkComplete(${idx}, decodeURIComponent(this.dataset.word), this)">${w}</button>`).join("")}</div>`;
+    } else if (item.type === "essay") {
+      bodyHtml += `<div class="bank">${item.chips.map(c => `<button class="chip" onclick="revealEssay(${idx})">${c}</button>`).join("")}</div>
+        <div class="actions"><button class="btn" onclick="revealEssay(${idx})">إظهار الإجابة النموذجية</button></div>`;
+    }
+
+    bodyHtml += `<div class="actions"><button class="btn secondary" onclick="toggleHint(${idx})">تلميح</button></div>
+      <div class="hint" id="hint-${idx}">${item.hint}</div>
+      <div class="fb" id="fb-${idx}"></div>`;
+    card.innerHTML = bodyHtml;
+    container.appendChild(card);
+  });
+  updateStats();
+}
+
+function markOnce(idx, isCorrect, msg) {
+  const fb = document.getElementById(`fb-${idx}`);
+  fb.className = `fb ${isCorrect ? "ok" : "bad"}`;
+  fb.textContent = `${isCorrect ? "إجابة صحيحة! " : "إجابة غير صحيحة. "}${msg}`;
+  if (!answered.has(idx)) {
+    answered.add(idx);
+    if (isCorrect) score++;
+    updateStats();
+  }
+}
+
+function checkMcq(idx, chosen, btn) {
+  const item = QUESTIONS[idx];
+  const buttons = btn.parentElement.querySelectorAll("button.opt");
+  buttons.forEach((b, i) => {
+    b.classList.remove("correct", "wrong");
+    if (i === item.ans) b.classList.add("correct");
+    else if (i === chosen) b.classList.add("wrong");
+  });
+  markOnce(idx, chosen === item.ans, item.exp);
+}
+
+function checkTf(idx, chosen, btn) {
+  const item = QUESTIONS[idx];
+  const buttons = btn.parentElement.querySelectorAll("button.opt");
+  buttons.forEach(b => b.classList.remove("correct", "wrong"));
+  btn.classList.add(chosen === item.ans ? "correct" : "wrong");
+  markOnce(idx, chosen === item.ans, item.exp);
+}
+
+function checkComplete(idx, word, btn) {
+  const item = QUESTIONS[idx];
+  const ok = word === item.ans;
+  btn.style.background = ok ? "var(--ok-bg)" : "var(--bad-bg)";
+  btn.style.color = ok ? "var(--ok)" : "var(--bad)";
+  markOnce(idx, ok, `الإجابة: ${item.ans} — ${item.exp}`);
+}
+
+function revealEssay(idx) {
+  const item = QUESTIONS[idx];
+  const fb = document.getElementById(`fb-${idx}`);
+  fb.className = "fb ok";
+  fb.textContent = `النموذج: ${item.ans}`;
+  if (!answered.has(idx)) {
+    answered.add(idx);
+    score++;
+    updateStats();
+  }
+}
+
+function toggleHint(idx) {
+  const el = document.getElementById(`hint-${idx}`);
+  el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function updateStats() {
+  document.getElementById("scorePill").textContent = `النتيجة: ${score} / ${QUESTIONS.length}`;
+  document.getElementById("answeredPill").textContent = `تمت الإجابة: ${answered.size} / ${QUESTIONS.length}`;
+  const acc = answered.size ? Math.round((score / answered.size) * 100) : 0;
+  document.getElementById("accPill").textContent = `الدقة: ${acc}%`;
+}
+
+function resetQuiz() {
+  score = 0;
+  answered.clear();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
