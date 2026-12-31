@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Quiz: Chapter 4 - SDLC (Systems Development Life Cycle)</title>
+  <style>
+    :root {
+      --bg: #FFFDF5;
+      --surface: #F7F3E3;
+      --surface-strong: #EFE9D2;
+      --text: #2E2A23;
+      --muted: #5C5647;
+      --header: #3B3A2A;
+      --accent: #4A4E35;
+      --accent-hover: #3B3E2A;
+      --highlight: #FACC15;
+      --highlight-soft: #FEF3C7;
+      --correct-bg: #E6F4EA;
+      --correct-border: #2E7D32;
+      --correct-text: #1B5E20;
+      --wrong-bg: #FDECEA;
+      --wrong-border: #C62828;
+      --wrong-text: #8E0000;
+      --border: #D9D2B8;
+      --shadow: 0 8px 24px rgba(59, 58, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--header);
+      color: #FFFDF5;
+      padding: 1.25rem 1rem 1rem;
+      box-shadow: 0 4px 16px rgba(46, 42, 35, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 800;
+      color: #FFFDF5;
+      letter-spacing: 0.1px;
+    }
+
+    .title-group p {
+      font-size: 0.9rem;
+      color: #E6DFC5;
+    }
+
+    .score-pill {
+      background: rgba(250, 204, 21, 0.18);
+      border: 1.5px solid var(--highlight);
+      color: #FFFDF5;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .score-pill span {
+      color: var(--highlight);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: rgba(255, 253, 245, 0.16);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #EAB308, #FACC15);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: rgba(255, 253, 245, 0.12);
+      color: #F4EFE0;
+      border: 1px solid rgba(255, 253, 245, 0.25);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 253, 245, 0.22);
+    }
+
+    .tab-btn.active {
+      background: var(--highlight);
+      color: #2E2A23;
+      border-color: var(--highlight);
+      font-weight: 800;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--header);
+      color: #FFFDF5;
+    }
+
+    .badge.mcq { background: #4A4E35; }
+    .badge.tf { background: #6B5B3E; }
+    .badge.fill { background: #7C5C24; }
+
+    .q-counter {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 120px;
+      padding: 0.05rem 0.65rem;
+      margin: 0 0.2rem;
+      border-bottom: 3px solid var(--accent);
+      background: var(--highlight-soft);
+      color: var(--header);
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* Options Grid */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+
+    .options-list.tf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFDF5;
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-strong);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface-strong);
+      color: var(--header);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--correct-border);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--wrong-border);
+      color: #fff;
+    }
+
+    /* Fill in the blank area */
+    .fill-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .fill-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .fill-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #FFFDF5;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .fill-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(74, 78, 53, 0.15);
+    }
+
+    .chips-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip-btn {
+      background: #FFFDF5;
+      color: var(--header);
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      background: var(--highlight);
+      border-color: var(--header);
+      color: var(--text);
+    }
+
+    .chip-btn.selected {
+      background: var(--accent);
+      color: #FFFDF5;
+    }
+
+    /* Explanation box */
+    .feedback-box {
+      margin-top: 1.15rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      border-left: 5px solid var(--accent);
+      background: #FFFDF5;
+      font-size: 0.95rem;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .feedback-box.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--accent);
+      color: #FFFDF5;
+      border: none;
+      border-radius: 12px;
+      padding: 0.68rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface-strong);
+      color: var(--header);
+      border: 1.5px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #E4DCC0;
+    }
+
+    .btn-highlight {
+      background: var(--highlight);
+      color: #2E2A23;
+      border: 1.5px solid #EAB308;
+    }
+    .btn-highlight:hover:not(:disabled) {
+      background: #EAB308;
+    }
+
+    /* Navigation bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Question Map */
+    .q-map-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--header);
+      margin-bottom: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .q-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 0.4rem;
+    }
+
+    .map-dot {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFDF5;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .map-dot:hover {
+      border-color: var(--accent);
+    }
+
+    .map-dot.current {
+      outline: 2.5px solid var(--highlight);
+      border-color: var(--header);
+      font-weight: 800;
+    }
+
+    .map-dot.answered-correct {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #fff;
+    }
+
+    .map-dot.answered-wrong {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #fff;
+    }
+
+    /* Results Screen */
+    .results-card {
+      display: none;
+      text-align: center;
+    }
+    .results-card.show { display: block; }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--header);
+      border: 6px solid var(--highlight);
+      color: #FFFDF5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    .score-circle .big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--highlight);
+      line-height: 1.1;
+    }
+
+    .score-circle .small {
+      font-size: 0.9rem;
+      color: #EFE9D2;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .wrong-review {
+      text-align: left;
+      margin-top: 1.5rem;
+      border-top: 2px dashed var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .review-item {
+      background: #FFFDF5;
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--wrong-border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .review-item p {
+      font-size: 0.88rem;
+      margin: 0.15rem 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.1rem; }
+      .options-list.tf-grid { grid-template-columns: 1fr; }
+      .nav-bar { flex-direction: column; align-items: stretch; }
+      .nav-bar .btn { width: 100%; }
+    }
+
+    @media print {
+      .app-header { position: static; background: #fff; color: #000; box-shadow: none; }
+      .filter-tabs, .nav-bar, #quizSection, #mapCard, .results-actions { display: none !important; }
+      .results-card { display: block !important; box-shadow: none; border: 1px solid #ccc; }
+      .score-circle { background: #fff; color: #000; }
+      .score-circle .big, .score-circle .small { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>Interactive Quiz: Chapter 4 - SDLC (Systems Development Life Cycle)</h1>
+          <p>50 varied questions (MCQ • True/False • Complete), ready for instant review</p>
+        </div>
+        <div class="score-pill" id="liveScore">Score: <span>0</span> / 50</div>
+      </div>
+
+      <div class="progress-wrap" aria-label="Quiz progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <nav class="filter-tabs" aria-label="Filter questions by type">
+        <button class="tab-btn active" data-filter="all">All (50)</button>
+        <button class="tab-btn" data-filter="mcq">MCQ (25)</button>
+        <button class="tab-btn" data-filter="tf">True/False (15)</button>
+        <button class="tab-btn" data-filter="fill">Complete (10)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Quiz Card -->
+    <section class="card" id="quizSection">
+      <div class="q-meta">
+        <span class="badge mcq" id="qTypeBadge">Multiple Choice (MCQ)</span>
+        <span class="q-counter" id="qCounter">Question 1 of 50</span>
+      </div>
+
+      <h2 class="q-text" id="qText"></h2>
+      <div id="answerArea"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div id="feedbackDesc"></div>
+      </div>
+
+      <div class="nav-bar">
+        <button class="btn btn-secondary" id="prevBtn">Previous</button>
+        <button class="btn btn-highlight" id="finishBtn">Finish and show result</button>
+        <button class="btn" id="nextBtn">Next</button>
+      </div>
+    </section>
+
+    <!-- Question Jump Map -->
+    <section class="card" id="mapCard">
+      <div class="q-map-title">
+        <span>Question map (click to jump)</span>
+        <span id="answeredCount" style="color: var(--muted); font-size: 0.84rem;">Answered 0 of 50</span>
+      </div>
+      <div class="q-map" id="qMap"></div>
+    </section>
+
+    <!-- Results Screen -->
+    <section class="card results-card" id="resultsCard">
+      <div class="score-circle">
+        <div class="big" id="finalPercent">0%</div>
+        <div class="small" id="finalFraction">0 / 50</div>
+      </div>
+      <h2 id="resultHeading" style="margin-bottom: 0.35rem; color: var(--header);">Well done!</h2>
+      <p id="resultMessage" style="color: var(--muted); max-width: 600px; margin: 0 auto;"></p>
+
+      <div class="results-actions">
+        <button class="btn btn-highlight" id="restartBtn">Restart quiz</button>
+        <button class="btn btn-secondary" id="backToQuizBtn">Back to review questions</button>
+        <button class="btn" id="printBtn">Export / print result</button>
+      </div>
+
+      <div class="wrong-review" id="wrongReview"></div>
+    </section>
+  </main>
+
+  <footer>
+    This interactive quiz was prepared from the content of Chapter 4: The Systems Development Life Cycle (SDLC), and works 100% offline.
+  </footer>
+
+  <script>
+    // Complete 50-question bank from Chapter 4 (SDLC)
+    const QUESTIONS = [
+      // ====== 25 MCQ Questions ======
+      {
+        id: 1, type: "mcq",
+        question: "What is the most accurate definition of SDLC (Systems Development Life Cycle)?",
+        options: [
+          "An organized process for developing, implementing, and maintaining information systems",
+          "A ready-made program for managing relational databases",
+          "A network protocol for transferring data between devices",
+          "A programming language built for designing web interfaces"
+        ],
+        answer: 0,
+        explanation: "SDLC is an organized process that covers the development, implementation, and maintenance of an information system from the start through continuous operation."
+      },
+      {
+        id: 2, type: "mcq",
+        question: "Which sequence shows the five core SDLC phases in the correct order?",
+        options: [
+          "Design → Investigation → Analysis → Implementation → Maintenance",
+          "Investigation → Analysis → Design → Implementation → Maintenance",
+          "Analysis → Investigation → Implementation → Design → Maintenance",
+          "Investigation → Design → Analysis → Maintenance → Implementation"
+        ],
+        answer: 1,
+        explanation: "The core order is: Investigation, Analysis, Design, Implementation, Maintenance."
+      },
+      {
+        id: 3, type: "mcq",
+        question: "What characterizes how SDLC phases behave in real practice?",
+        options: [
+          "A strictly linear process that never allows going back",
+          "An iterative and interdependent process in which phases may overlap",
+          "A random process with no documentation or steps",
+          "A process limited to the design phase only"
+        ],
+        answer: 1,
+        explanation: "The chapter stresses that SDLC is an iterative and interdependent process where phases may overlap or repeat when needed."
+      },
+      {
+        id: 4, type: "mcq",
+        question: "What is meant by Systems Thinking?",
+        options: [
+          "Understanding how the different parts of a system work together and how each one affects the others",
+          "Buying the fastest computers available on the market",
+          "Writing code in the fewest possible lines",
+          "Replacing employees entirely with automated systems"
+        ],
+        answer: 0,
+        explanation: "Systems thinking means recognizing the interconnection among a system's components and how each part affects the others in reaching the overall goal."
+      },
+      {
+        id: 5, type: "mcq",
+        question: "Which type of feasibility study answers the question: Are the required technology, hardware, and software available and usable?",
+        options: [
+          "Technical Feasibility",
+          "Operational Feasibility",
+          "Financial Feasibility",
+          "Legal and Ethical Feasibility"
+        ],
+        answer: 0,
+        explanation: "Technical feasibility verifies that the technology needed to build the system is available and usable."
+      },
+      {
+        id: 6, type: "mcq",
+        question: "Which feasibility study focuses on how well the system fits the organization's way of working and whether employees can use it?",
+        options: [
+          "Financial Feasibility",
+          "Operational Feasibility",
+          "Technical Feasibility",
+          "Legal Feasibility"
+        ],
+        answer: 1,
+        explanation: "Operational feasibility measures how well the system works inside the organization's environment and whether employees accept it."
+      },
+      {
+        id: 7, type: "mcq",
+        question: "When a company decides to buy ready-made software instead of building it from scratch, this solution is called:",
+        options: [
+          "Custom Development",
+          "Off-the-Shelf Software",
+          "End-User Development",
+          "Prototyping"
+        ],
+        answer: 1,
+        explanation: "Off-the-shelf software means buying ready-made software instead of custom development."
+      },
+      {
+        id: 8, type: "mcq",
+        question: "Which of the following alternatives means combining more than one technical solution, such as off-the-shelf software with custom or cloud development?",
+        options: [
+          "Hybrid Solutions",
+          "Cloud Solutions",
+          "Custom Development",
+          "Big Bang Deployment"
+        ],
+        answer: 0,
+        explanation: "Hybrid solutions combine more than one type of solution to achieve the best fit."
+      },
+      {
+        id: 9, type: "mcq",
+        question: "Which of the following is one of the criteria for evaluating solution alternatives in Chapter 4?",
+        options: [
+          "Performance, Cost, Scalability, Risk",
+          "Color, Font, Logo, Slogan",
+          "CPU Speed, Screen Size, RAM, Keyboard",
+          "IPv4, IPv6, MAC, ARP"
+        ],
+        answer: 0,
+        explanation: "The evaluation criteria include performance, cost, scalability, and risk."
+      },
+      {
+        id: 10, type: "mcq",
+        question: "In a banking app, letting the user transfer money is an example of:",
+        options: [
+          "Functional Requirement",
+          "Non-Functional Requirement",
+          "Physical Design",
+          "Data Migration"
+        ],
+        answer: 0,
+        explanation: "A functional requirement describes what the system must do, such as carrying out a money transfer in a banking app."
+      },
+      {
+        id: 11, type: "mcq",
+        question: "In the same banking app, the system being fast, secure, and easy to use is an example of:",
+        options: [
+          "Non-Functional Requirements",
+          "Functional Requirements",
+          "Use Cases",
+          "KPIs"
+        ],
+        answer: 0,
+        explanation: "Non-functional requirements describe the quality of the system's performance, such as speed, security, and ease of use."
+      },
+      {
+        id: 12, type: "mcq",
+        question: "Which requirements-gathering technique relies on written questionnaires to collect information from a large number of users?",
+        options: [
+          "Interviews",
+          "Surveys",
+          "Process Mapping",
+          "Unit Testing"
+        ],
+        answer: 1,
+        explanation: "Surveys rely on distributing questionnaires to gather requirements from users."
+      },
+      {
+        id: 13, type: "mcq",
+        question: "In the MoSCoW method for prioritizing requirements, which category means essential requirements that must be present?",
+        options: [
+          "Must Have",
+          "Should Have",
+          "Could Have",
+          "Won't Have"
+        ],
+        answer: 0,
+        explanation: "Must Have represents the mandatory core requirements for the system's success."
+      },
+      {
+        id: 14, type: "mcq",
+        question: "What is the core difference between Logical Design and Physical Design?",
+        options: [
+          "The first describes what the system should do, and the second describes how it will be implemented with hardware and software",
+          "The first belongs to marketing, and the second belongs to human resources",
+          "The first tests security, and the second tests speed",
+          "There is no difference between them in design"
+        ],
+        answer: 0,
+        explanation: "Logical design defines the functions and what the system does, while physical design defines how it is actually built with hardware and software."
+      },
+      {
+        id: 15, type: "mcq",
+        question: "Which term describes the overall user experience and how easy and comfortable the system is to use?",
+        options: [
+          "UX (User Experience)",
+          "UI (User Interface)",
+          "API",
+          "TCO"
+        ],
+        answer: 0,
+        explanation: "UX is the overall user experience, while UI is the interface through which the user interacts with the system."
+      },
+      {
+        id: 16, type: "mcq",
+        question: "Which development approach relies on breaking the project into small parts with continuous evaluation and customer feedback?",
+        options: [
+          "Waterfall",
+          "Agile",
+          "Big Bang",
+          "Traditional Fixed SDLC"
+        ],
+        answer: 1,
+        explanation: "Agile builds the system in short repeated cycles and relies on continuous feedback and high flexibility."
+      },
+      {
+        id: 17, type: "mcq",
+        question: "What is the main purpose of using Prototyping?",
+        options: [
+          "Creating a preliminary model to clarify requirements and get user feedback early",
+          "Eliminating the analysis phase entirely",
+          "Installing the system directly on end users' devices",
+          "Monitoring server performance after launch"
+        ],
+        answer: 0,
+        explanation: "Prototyping helps clarify requirements and reduce misunderstanding through a preliminary model that the user reviews."
+      },
+      {
+        id: 18, type: "mcq",
+        question: "Which type of testing focuses on testing how the different parts interact after they are connected together?",
+        options: [
+          "Unit Testing",
+          "Integration Testing",
+          "Security Testing",
+          "Performance Testing"
+        ],
+        answer: 1,
+        explanation: "Integration testing verifies that the different components work together properly once they are connected."
+      },
+      {
+        id: 19, type: "mcq",
+        question: "Which deployment strategy relies on trying the system with a small group first before rolling it out widely?",
+        options: [
+          "Pilot Launch",
+          "Big Bang",
+          "Phased Rollout",
+          "Data Migration"
+        ],
+        answer: 0,
+        explanation: "Pilot launch releases the system to a limited group of users to test it in a real environment before a wider rollout."
+      },
+      {
+        id: 20, type: "mcq",
+        question: "Which deployment strategy means running the system gradually in stages?",
+        options: [
+          "Phased Rollout",
+          "Big Bang",
+          "Pilot Launch",
+          "Unit Testing"
+        ],
+        answer: 0,
+        explanation: "Phased rollout moves the organization to the new system in gradual stages to reduce risk."
+      },
+      {
+        id: 21, type: "mcq",
+        question: "What is meant by Strategic Alignment as a critical consideration in systems development?",
+        options: [
+          "The system supports the organization's strategic goals",
+          "The system uses the cheapest programming language",
+          "The system always works without internet",
+          "The external vendor takes over managing the employees"
+        ],
+        answer: 0,
+        explanation: "Strategic alignment means the system is consistent with the organization's vision and goals."
+      },
+      {
+        id: 22, type: "mcq",
+        question: "Which development model is most suitable for a government project with fixed requirements and strict schedule and documentation?",
+        options: [
+          "Waterfall Model",
+          "Agile Model",
+          "Prototyping",
+          "End-User Development"
+        ],
+        answer: 0,
+        explanation: "Waterfall suits projects with clear, stable requirements that demand precise documentation and a clear sequence."
+      },
+      {
+        id: 23, type: "mcq",
+        question: "What is the main reason the Spiral model costs more than Waterfall?",
+        options: [
+          "Repeated risk analysis and repeated development and evaluation cycles",
+          "There is no planning phase at all",
+          "It relies on unreliable free software",
+          "It cancels the testing phase entirely"
+        ],
+        answer: 0,
+        explanation: "Spiral repeats development and evaluation cycles with in-depth risk analysis in each cycle, which increases cost and time."
+      },
+      {
+        id: 24, type: "mcq",
+        question: "How does stakeholder involvement in Agile differ from Waterfall?",
+        options: [
+          "In Agile, involvement is continuous, while in Waterfall it is concentrated in requirements and review",
+          "In Waterfall it is daily and continuous, and in Agile only at the end",
+          "There is no stakeholder involvement in Agile",
+          "Both prevent user involvement before operation"
+        ],
+        answer: 0,
+        explanation: "Agile requires continuous participation from customers and stakeholders throughout the project so they can give feedback."
+      },
+      {
+        id: 25, type: "mcq",
+        question: "In the Hospital Management System case study, which description represents HLD?",
+        options: [
+          "The overall design of the system and its main components (overall system architecture)",
+          "The fine details of each component separately",
+          "Moving patient data from the old system",
+          "Training nurses on the screens"
+        ],
+        answer: 0,
+        explanation: "HLD (High-Level Design) shows the system's overall architecture, while LLD covers the fine details of each part."
+      },
+
+      // ====== 15 True / False Questions ======
+      {
+        id: 26, type: "tf",
+        question: "SDLC phases must happen only once and in a strict order, with no overlap or repetition.",
+        answer: false,
+        explanation: "False: SDLC is an iterative and interdependent process, and phases may overlap or return to an earlier phase."
+      },
+      {
+        id: 27, type: "tf",
+        question: "Financial Feasibility asks whether the expected benefits are worth the costs incurred.",
+        answer: true,
+        explanation: "True: financial feasibility measures the return and benefits against the cost of development and operation."
+      },
+      {
+        id: 28, type: "tf",
+        question: "Non-Functional Requirements describe the tasks and functions the system must carry out.",
+        answer: false,
+        explanation: "False: functional requirements describe what the system does, while non-functional requirements describe the quality of performance, such as speed and security."
+      },
+      {
+        id: 29, type: "tf",
+        question: "In the MoSCoW classification, the Won't Have category means requirements that will not be included at this time.",
+        answer: true,
+        explanation: "True: Won't Have refers to items that are deferred and not included in the current release."
+      },
+      {
+        id: 30, type: "tf",
+        question: "Logical Design describes how the system will actually be implemented using hardware and software.",
+        answer: false,
+        explanation: "False: that describes Physical Design. Logical design describes what the system should do."
+      },
+      {
+        id: 31, type: "tf",
+        question: "One drawback of Prototyping is that users may think the preliminary model is the final system.",
+        answer: true,
+        explanation: "True: users may misunderstand the prototype as ready for final use."
+      },
+      {
+        id: 32, type: "tf",
+        question: "End-User Development always reduces security risks and weak documentation.",
+        answer: false,
+        explanation: "False: on the contrary, its main risks include security problems, weak documentation, and a lack of standardization."
+      },
+      {
+        id: 33, type: "tf",
+        question: "User Acceptance Testing (UAT) is carried out by users to confirm that the system meets their actual needs.",
+        answer: true,
+        explanation: "True: UAT is the final verification by users before actual operation."
+      },
+      {
+        id: 34, type: "tf",
+        question: "The Big Bang deployment strategy means replacing the old system with the new one gradually over several stages.",
+        answer: false,
+        explanation: "False: Big Bang means replacing the old system with the new one all at once, while the gradual approach is Phased Rollout."
+      },
+      {
+        id: 35, type: "tf",
+        question: "Total Cost of Ownership (TCO) includes the purchase price plus operating, maintenance, and upgrade costs.",
+        answer: true,
+        explanation: "True: TCO is not limited to the purchase cost but covers all costs across the system's life."
+      },
+      {
+        id: 36, type: "tf",
+        question: "The Waterfall model is the best choice for projects whose requirements change constantly and rapidly.",
+        answer: false,
+        explanation: "False: Agile is the best fit for changing requirements, while Waterfall suits stable requirements."
+      },
+      {
+        id: 37, type: "tf",
+        question: "The Agile model requires good communication and continuous participation from customers and stakeholders.",
+        answer: true,
+        explanation: "True: continuous participation and feedback are essential to the success of Agile."
+      },
+      {
+        id: 38, type: "tf",
+        question: "The Spiral model focuses strongly on risk analysis in every development cycle.",
+        answer: true,
+        explanation: "True: risk analysis is the core driver of the Spiral model."
+      },
+      {
+        id: 39, type: "tf",
+        question: "High-Level Design (HLD) describes the fine software details of each individual component in the system.",
+        answer: false,
+        explanation: "False: the fine details of each component belong to Low-Level Design (LLD), while HLD shows the overall architecture."
+      },
+      {
+        id: 40, type: "tf",
+        question: "Key Performance Indicators (KPIs) are used to measure how well the system achieves its goals.",
+        answer: true,
+        explanation: "True: KPIs are measures for evaluating the system's performance and success after implementation."
+      },
+
+      // ====== 10 Complete (Fill-in-the-blank) Questions ======
+      {
+        id: 41, type: "fill",
+        question: "The first phase of SDLC, in which we define the problem and study the organization's needs, is _____.",
+        answer: "Investigation",
+        choices: ["Investigation", "Maintenance", "Deployment", "Unit Testing"],
+        explanation: "The Investigation phase is the starting point for defining the problem and understanding the organization's needs."
+      },
+      {
+        id: 42, type: "fill",
+        question: "The feasibility study that verifies the system's compliance with laws, user rights, and privacy is called _____ Feasibility.",
+        answer: "Legal and Ethical",
+        choices: ["Legal and Ethical", "Financial", "Technical", "Operational"],
+        explanation: "Legal and Ethical Feasibility ensures compliance with laws and privacy."
+      },
+      {
+        id: 43, type: "fill",
+        question: "The interfaces that allow different software systems to communicate and exchange data with each other are called _____.",
+        answer: "APIs",
+        choices: ["APIs", "KPIs", "UAT", "TCO"],
+        explanation: "APIs (Application Programming Interfaces) let different software systems integrate and communicate."
+      },
+      {
+        id: 44, type: "fill",
+        question: "The type of testing that focuses on examining each individual software part or component is called _____.",
+        answer: "Unit Testing",
+        choices: ["Unit Testing", "System Testing", "Integration Testing", "Security Testing"],
+        explanation: "Unit Testing is the testing of individual units and components separately."
+      },
+      {
+        id: 45, type: "fill",
+        question: "The moment when the new system becomes available and actually operates within the organization is called _____.",
+        answer: "Go-Live",
+        choices: ["Go-Live", "Process Mapping", "Prototyping", "Analysis"],
+        explanation: "Go-Live is the point at which the system goes into actual operation."
+      },
+      {
+        id: 46, type: "fill",
+        question: "The process of moving data from the old system to the new system is known as _____.",
+        answer: "Data Migration",
+        choices: ["Data Migration", "Change Management", "Risk Analysis", "Vendor Management"],
+        explanation: "Data Migration is moving data from the previous system to the new one."
+      },
+      {
+        id: 47, type: "fill",
+        question: "The model most suitable for large, complex, high-risk projects is the _____ model.",
+        answer: "Spiral",
+        choices: ["Spiral", "Waterfall", "Big Bang", "Phased Rollout"],
+        explanation: "The Spiral Model combines iteration with in-depth risk analysis in each cycle."
+      },
+      {
+        id: 48, type: "fill",
+        question: "The model that follows a fixed sequence of phases, so that each phase is completed before the next one begins, is the _____ model.",
+        answer: "Waterfall",
+        choices: ["Waterfall", "Agile", "Spiral", "Hybrid"],
+        explanation: "The Waterfall Model is a sequential, linear model."
+      },
+      {
+        id: 49, type: "fill",
+        question: "In the hospital system case study, the overall design and architecture of the system is called _____.",
+        answer: "HLD",
+        choices: ["HLD", "LLD", "UAT", "UI"],
+        explanation: "HLD stands for High-Level Design, the overall design of the system and its main components."
+      },
+      {
+        id: 50, type: "fill",
+        question: "In the hospital system case study, the detailed design of each individual component is called _____.",
+        answer: "LLD",
+        choices: ["LLD", "HLD", "KPI", "API"],
+        explanation: "LLD stands for Low-Level Design, the precise detailed design of each part of the system."
+      }
+    ];
+
+    // State
+    let currentFilter = "all";
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
+    // userAnswers[q.id] = { selected: any, isCorrect: boolean }
+    const userAnswers = {};
+
+    // DOM Elements
+    const qTypeBadge = document.getElementById("qTypeBadge");
+    const qCounter = document.getElementById("qCounter");
+    const qText = document.getElementById("qText");
+    const answerArea = document.getElementById("answerArea");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDesc = document.getElementById("feedbackDesc");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const liveScore = document.getElementById("liveScore");
+    const progressBar = document.getElementById("progressBar");
+    const qMap = document.getElementById("qMap");
+    const answeredCount = document.getElementById("answeredCount");
+    const quizSection = document.getElementById("quizSection");
+    const mapCard = document.getElementById("mapCard");
+    const resultsCard = document.getElementById("resultsCard");
+    const finalPercent = document.getElementById("finalPercent");
+    const finalFraction = document.getElementById("finalFraction");
+    const resultHeading = document.getElementById("resultHeading");
+    const resultMessage = document.getElementById("resultMessage");
+    const wrongReview = document.getElementById("wrongReview");
+
+    // Helpers
+    function updateHeaderStats() {
+      const answeredKeys = Object.keys(userAnswers);
+      const correctCount = answeredKeys.filter(id => userAnswers[id].isCorrect).length;
+      liveScore.innerHTML = `Score: <span>${correctCount}</span> / ${QUESTIONS.length}`;
+      const pct = Math.round((answeredKeys.length / QUESTIONS.length) * 100);
+      progressBar.style.width = `${pct}%`;
+      answeredCount.textContent = `Answered ${answeredKeys.length} of ${QUESTIONS.length}`;
+    }
+
+    function renderMap() {
+      qMap.innerHTML = "";
+      filteredQuestions.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "map-dot";
+        dot.textContent = q.id;
+        dot.title = `Go to question ${q.id}`;
+        if (idx === currentIndex) dot.classList.add("current");
+        if (userAnswers[q.id]) {
+          dot.classList.add(userAnswers[q.id].isCorrect ? "answered-correct" : "answered-wrong");
+        }
+        dot.addEventListener("click", () => {
+          currentIndex = idx;
+          resultsCard.classList.remove("show");
+          quizSection.style.display = "block";
+          mapCard.style.display = "block";
+          renderQuestion();
+        });
+        qMap.appendChild(dot);
+      });
+    }
+
+    function showFeedback(isCorrect, correctLabel, explanation) {
+      feedbackBox.className = "feedback-box show " + (isCorrect ? "is-correct" : "is-wrong");
+      feedbackTitle.textContent = isCorrect
+        ? "Correct answer. Well done."
+        : `Incorrect. Correct answer: ${correctLabel}`;
+      feedbackDesc.textContent = explanation;
+    }
+
+    function renderQuestion() {
+      const q = filteredQuestions[currentIndex];
+      if (!q) return;
+
+      // Badge & Counter
+      if (q.type === "mcq") {
+        qTypeBadge.className = "badge mcq";
+        qTypeBadge.textContent = "Multiple Choice (MCQ)";
+      } else if (q.type === "tf") {
+        qTypeBadge.className = "badge tf";
+        qTypeBadge.textContent = "True / False";
+      } else {
+        qTypeBadge.className = "badge fill";
+        qTypeBadge.textContent = "Complete the blank";
+      }
+
+      qCounter.textContent = `Question ${currentIndex + 1} of ${filteredQuestions.length} (#${q.id})`;
+
+      // Question text
+      const existing = userAnswers[q.id];
+      if (q.type === "fill") {
+        const displayVal = existing ? existing.selected : "________";
+        qText.innerHTML = q.question.replace("_____", `<span class="blank-slot" id="blankPreview">${displayVal}</span>`);
+      } else {
+        qText.textContent = q.question;
+      }
+
+      // Reset Feedback
+      feedbackBox.className = "feedback-box";
+      answerArea.innerHTML = "";
+
+      if (q.type === "mcq") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        const keys = ["A", "B", "C", "D"];
+
+        q.options.forEach((optText, i) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-key">${keys[i]}</span><span>${optText}</span>`;
+
+          if (existing) {
+            btn.disabled = true;
+            if (i === q.answer) btn.classList.add("correct");
+            else if (i === existing.selected && !existing.isCorrect) btn.classList.add("wrong");
+          }
+
+          btn.addEventListener("click", () => {
+            if (userAnswers[q.id]) return;
+            const isCorrect = i === q.answer;
+            userAnswers[q.id] = { selected: i, isCorrect };
+            updateHeaderStats();
+            renderQuestion();
+          });
+
+          list.appendChild(btn);
+        });
+        answerArea.appendChild(list);
+
+        if (existing) {
+          showFeedback(existing.isCorrect, q.options[q.answer], q.explanation);
+        }
+      } else if (q.type === "tf") {
+        const list = document.createElement("div");
+        list.className = "options-list tf-grid";
+        const choices = [
+          { label: "True", value: true, key: "✓" },
+          { label: "False", value: false, key: "✗" }
+        ];
+
+        choices.forEach(c => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<span class="opt-key">${c.key}</span><span>${c.label}</span>`;
+
+          if (existing) {
+            btn.disabled = true;
+            if (c.value === q.answer) btn.classList.add("correct");
+            else if (c.value === existing.selected && !existing.isCorrect) btn.classList.add("wrong");
+          }
+
+          btn.addEventListener("click", () => {
+            if (userAnswers[q.id]) return;
+            const isCorrect = c.value === q.answer;
+            userAnswers[q.id] = { selected: c.value, isCorrect };
+            updateHeaderStats();
+            renderQuestion();
+          });
+
+          list.appendChild(btn);
+        });
+        answerArea.appendChild(list);
+
+        if (existing) {
+          showFeedback(existing.isCorrect, q.answer ? "True" : "False", q.explanation);
+        }
+      } else if (q.type === "fill") {
+        const wrap = document.createElement("div");
+        wrap.className = "fill-area";
+
+        const inputRow = document.createElement("div");
+        inputRow.className = "fill-input-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "fill-input";
+        input.placeholder = "Pick from the words below or type your answer here...";
+        input.value = existing ? existing.selected : "";
+        input.disabled = Boolean(existing);
+
+        const checkBtn = document.createElement("button");
+        checkBtn.className = "btn";
+        checkBtn.textContent = "Check";
+        checkBtn.disabled = Boolean(existing);
+
+        const submitFill = () => {
+          const val = input.value.trim();
+          if (!val || userAnswers[q.id]) return;
+          const isCorrect = val.toLowerCase() === q.answer.toLowerCase();
+          userAnswers[q.id] = { selected: val, isCorrect };
+          updateHeaderStats();
+          renderQuestion();
+        };
+
+        checkBtn.addEventListener("click", submitFill);
+        input.addEventListener("keydown", e => {
+          if (e.key === "Enter") submitFill();
+        });
+        input.addEventListener("input", () => {
+          const slot = document.getElementById("blankPreview");
+          if (slot) slot.textContent = input.value.trim() || "________";
+        });
+
+        inputRow.appendChild(input);
+        inputRow.appendChild(checkBtn);
+        wrap.appendChild(inputRow);
+
+        const label = document.createElement("div");
+        label.className = "chips-label";
+        label.textContent = "Quick choice bank (click to fill the blank):";
+        wrap.appendChild(label);
+
+        const chips = document.createElement("div");
+        chips.className = "chips-grid";
+        q.choices.forEach(choice => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip-btn";
+          chip.textContent = choice;
+          chip.disabled = Boolean(existing);
+          if (existing && existing.selected.toLowerCase() === choice.toLowerCase()) {
+            chip.classList.add("selected");
+          }
+          chip.addEventListener("click", () => {
+            if (existing) return;
+            input.value = choice;
+            const slot = document.getElementById("blankPreview");
+            if (slot) slot.textContent = choice;
+            chips.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+            chip.classList.add("selected");
+          });
+          chips.appendChild(chip);
+        });
+        wrap.appendChild(chips);
+        answerArea.appendChild(wrap);
+
+        if (existing) {
+          showFeedback(existing.isCorrect, q.answer, q.explanation);
+        }
+      }
+
+      // Navigation state
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === filteredQuestions.length - 1;
+      renderMap();
+    }
+
+    function applyFilter(filter) {
+      currentFilter = filter;
+      filteredQuestions = filter === "all"
+        ? [...QUESTIONS]
+        : QUESTIONS.filter(q => q.type === filter);
+      currentIndex = 0;
+      resultsCard.classList.remove("show");
+      quizSection.style.display = "block";
+      mapCard.style.display = "block";
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderQuestion();
+    }
+
+    function showResults() {
+      const total = QUESTIONS.length;
+      const correct = Object.values(userAnswers).filter(a => a.isCorrect).length;
+      const pct = Math.round((correct / total) * 100);
+
+      finalPercent.textContent = `${pct}%`;
+      finalFraction.textContent = `${correct} / ${total}`;
+
+      if (pct >= 90) {
+        resultHeading.textContent = "Excellent! Great work 🌟";
+        resultMessage.textContent = "You have mastered the Chapter 4 (SDLC) concepts at a very high level. Keep up this outstanding standard.";
+      } else if (pct >= 75) {
+        resultHeading.textContent = "Very good! Excellent work 👏";
+        resultMessage.textContent = "You have a strong grasp of the systems development life cycle. Review the questions you missed below to reach a perfect score.";
+      } else if (pct >= 50) {
+        resultHeading.textContent = "Good, with a little review needed 💪";
+        resultMessage.textContent = "Good try. Focus on the differences between Waterfall, Agile, and Spiral, and on the types of testing and feasibility.";
+      } else {
+        resultHeading.textContent = "Do not give up. Review and retake the quiz 📚";
+        resultMessage.textContent = "Review the chapter summary, then retake the quiz. Your score will clearly improve next time.";
+      }
+
+      // Build wrong / unanswered review
+      const wrongOrSkipped = QUESTIONS.filter(q => !userAnswers[q.id] || !userAnswers[q.id].isCorrect);
+      wrongReview.innerHTML = `<h3 style="margin-bottom:0.85rem; color: var(--header);">Review of incorrect or unanswered questions (${wrongOrSkipped.length})</h3>`;
+
+      if (wrongOrSkipped.length === 0) {
+        wrongReview.innerHTML += `<p style="color: var(--correct-text); font-weight: 700;">Perfect. You answered all 50 questions correctly 🎉</p>`;
+      } else {
+        wrongOrSkipped.forEach(q => {
+          const ua = userAnswers[q.id];
+          let userText = "Not answered";
+          let correctText = "";
+          if (q.type === "mcq") {
+            if (ua) userText = q.options[ua.selected];
+            correctText = q.options[q.answer];
+          } else if (q.type === "tf") {
+            if (ua) userText = ua.selected ? "True" : "False";
+            correctText = q.answer ? "True" : "False";
+          } else {
+            if (ua) userText = ua.selected;
+            correctText = q.answer;
+          }
+
+          const item = document.createElement("div");
+          item.className = "review-item";
+          item.innerHTML = `
+            <h4>Question #${q.id}: ${q.question}</h4>
+            <p style="color: var(--wrong-text);"><strong>Your answer:</strong> ${userText}</p>
+            <p style="color: var(--correct-text);"><strong>Correct answer:</strong> ${correctText}</p>
+            <p style="color: var(--muted);"><strong>Explanation:</strong> ${q.explanation}</p>
+          `;
+          wrongReview.appendChild(item);
+        });
+      }
+
+      quizSection.style.display = "none";
+      mapCard.style.display = "none";
+      resultsCard.classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Events
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener("click", showResults);
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      updateHeaderStats();
+      applyFilter("all");
+    });
+
+    document.getElementById("backToQuizBtn").addEventListener("click", () => {
+      resultsCard.classList.remove("show");
+      quizSection.style.display = "block";
+      mapCard.style.display = "block";
+      renderQuestion();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Init
+    updateHeaderStats();
+    renderQuestion();
+  </script>
+</body>
+</html>
